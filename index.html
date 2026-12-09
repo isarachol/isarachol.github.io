@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-root="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isara (Tan) Cholaseuk — Robotics Engineer, Hardware to Software</title>
+  <meta name="description"
+    content="Robotics engineer with a hardware foundation, focused on robot software: embedded systems, controls, planning and ROS 2. M.S. Robotics (Boston University), first-author IEEE RA-L paper.">
+  <meta property="og:title" content="Isara (Tan) Cholaseuk — Robotics Engineer, Hardware to Software">
+  <meta property="og:description"
+    content="Mechanisms to motion planning: embedded software, controls, planning and ROS 2, built on a hardware foundation.">
+  <meta property="og:image" content="https://isarachol.github.io/assets/img/research/src-teaser.jpg">
+  <meta property="og:url" content="https://isarachol.github.io/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero grid-paper">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Mechanisms to Motion Planning</p>
+            <p class="hero-name"><strong>Isara Cholaseuk</strong> — call me Tan</p>
+            <h1>From the motor up, I build robots that <span class="accent">sense, decide, and move.</span></h1>
+            <p class="hero-lede">
+              Mechanical engineer turned robotics engineer, with an M.S. from Boston University and a first-author IEEE
+              paper on soft robot design.
+              My background is hands-on hardware: mechanisms, electronics, and commissioning PLC-controlled cranes at
+              Novelis.
+              Now I'm focused on the software side, from Linux kernel drivers and firmware to control, planning and ROS
+              2.
+              When I don't know something yet, I learn it.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="projects/index.html">See my projects</a>
+              <a class="btn" data-link="resume" href="#" target="_blank" rel="noopener">Resume</a>
+              <a class="btn" data-link="email" href="#">Say hello</a>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img src="assets/img/about/portrait.jpg" width="1067" height="1600"
+              alt="Tan standing among granite boulders in front of a mountain lake at sunset">
+            <div class="badge">
+              <span class="badge-dot" aria-hidden="true"></span>Currently
+              <strong>Automation Engineer, Novelis</strong>
+              Bay Minette, Alabama
+            </div>
+          </div>
+        </div>
+
+        <div class="proof" role="list">
+          <div role="listitem"><strong>IEEE RA-L 2026</strong><span>First-author paper on designing soft robot arms that
+              hold up under gravity</span></div>
+          <div role="listitem"><strong>ROS 2 &amp; planning</strong><span>Multi-robot formation control in ROS 2 and
+              Gazebo; an RRT planner served as a ROS 2 action</span></div>
+          <div role="listitem"><strong>Linux kernel driver</strong><span>Wrote the C kernel module that runs a walking
+              robot's gait and obstacle interrupt</span></div>
+          <div role="listitem"><strong>PLC commissioning</strong><span>Three 55–65-ton overhead cranes taken to
+              production at Novelis</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW I WORK ============ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How I work</p>
+            <h2>Every project is a feedback loop</h2>
+            <p>I think like a controls engineer, about systems and about myself: set the goal, build, measure honestly,
+              and feed what I learn back into the next iteration.</p>
+          </div>
+        </div>
+        <figure class="loop-figure reveal">
+          <svg class="loop-desktop" viewBox="0 0 1100 230" role="img" aria-labelledby="loop-t loop-d">
+            <title id="loop-t">My engineering process drawn as a feedback control loop</title>
+            <desc id="loop-d">A problem enters a summing junction, then flows through Design (the controller) and Build
+              and integrate (the plant) to a working system. The output is measured by Test and learn, which feeds back
+              into the summing junction.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#1d2230" />
+              </marker>
+              <marker id="arrow-fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#1d6c74" />
+              </marker>
+            </defs>
+            <text class="loop-sub" x="18" y="62">GOAL</text>
+            <text class="loop-title" x="18" y="82">A real problem</text>
+            <line class="loop-line" x1="140" y1="75" x2="174" y2="75" marker-end="url(#arrow)" />
+            <circle class="loop-sum" cx="195" cy="75" r="19" />
+            <path d="M186 75h18M195 66v18" stroke="#1d2230" stroke-width="1.5" />
+            <text class="loop-label" x="205" y="112">−</text>
+            <line class="loop-line" x1="214" y1="75" x2="278" y2="75" marker-end="url(#arrow)" />
+            <text class="loop-label" x="232" y="64">error</text>
+            <rect class="loop-box loop-box--accent" x="280" y="38" width="215" height="74" rx="10" />
+            <text class="loop-title" x="300" y="70">Design</text>
+            <text class="loop-sub" x="300" y="92">CAD · models · control law</text>
+            <line class="loop-line" x1="495" y1="75" x2="558" y2="75" marker-end="url(#arrow)" />
+            <rect class="loop-box" x="560" y="38" width="230" height="74" rx="10" />
+            <text class="loop-title" x="580" y="70">Build &amp; integrate</text>
+            <text class="loop-sub" x="580" y="92">hardware · wiring · firmware</text>
+            <line class="loop-line" x1="790" y1="75" x2="958" y2="75" marker-end="url(#arrow)" />
+            <circle cx="880" cy="75" r="4" fill="#1d2230" />
+            <text class="loop-sub" x="968" y="62">OUTPUT</text>
+            <text class="loop-title" x="968" y="82">A working system</text>
+            <path class="loop-line loop-line--fb loop-anim" d="M880 79V180H692" />
+            <path d="M692 180h-6" stroke="#1d6c74" stroke-width="1.5" marker-end="url(#arrow-fb)" />
+            <rect class="loop-box" x="440" y="146" width="240" height="68" rx="10" style="stroke:#1d6c74" />
+            <text class="loop-title" x="460" y="175">Test &amp; learn</text>
+            <text class="loop-sub" x="460" y="197">measure · find the gap · iterate</text>
+            <path class="loop-line loop-line--fb loop-anim" d="M440 180H195V98" />
+            <path d="M195 100v-4" stroke="#1d6c74" stroke-width="1.5" marker-end="url(#arrow-fb)" />
+          </svg>
+          <ol class="loop-mobile loop-steps" aria-label="My engineering process">
+            <li><span>Goal</span>Start from a real problem</li>
+            <li><span>Design</span>CAD, models, control law</li>
+            <li><span>Build</span>Hardware, wiring, firmware</li>
+            <li><span>Test &amp; learn</span>Measure, find the gap, iterate</li>
+          </ol>
+          <figcaption>Every project write-up ends with what I learned or what I'd do next: the error signal I feed into
+            the next iteration.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CAPABILITIES ============ -->
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What I bring</p>
+            <h2>From mechanisms to motion planning</h2>
+            <p>My foundation is hardware. My focus now is the software on top of it, and knowing the layers underneath
+              makes that software better. Skills below are ones I've used on real hardware or in a finished project.</p>
+          </div>
+        </div>
+        <div class="caps">
+          <article class="cap reveal">
+            <p class="cap-layer">Physical</p>
+            <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l9 5v10l-9 5-9-5V7z" />
+                <path d="M12 22V12M21 7l-9 5-9-5" />
+              </svg></div>
+            <h3>Hardware &amp; plant systems</h3>
+            <p>From CAD to a part in my hand, and PLC-controlled machines on a plant floor.</p>
+            <ul class="tags">
+              <li class="tag">SolidWorks · Onshape</li>
+              <li class="tag">Machining · 3D printing</li>
+              <li class="tag">Silicone molding</li>
+              <li class="tag">Test fixture design</li>
+              <li class="tag">Siemens TIA Portal · WinCC</li>
+              <li class="tag">PROFINET</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <p class="cap-layer">HAL / firmware</p>
+            <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+              </svg></div>
+            <h3>Embedded software</h3>
+            <p>Code that talks directly to sensors and motors.</p>
+            <ul class="tags">
+              <li class="tag">C / C++</li>
+              <li class="tag">Linux kernel modules</li>
+              <li class="tag">Arduino · Teensy · BeagleBone</li>
+              <li class="tag">I²C sensors</li>
+              <li class="tag">micro-ROS</li>
+              <li class="tag">State machines</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <p class="cap-layer">Control</p>
+            <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h4l3-8 4 16 3-8h4" />
+              </svg></div>
+            <h3>Controls &amp; dynamics</h3>
+            <p>Modeling a system, then closing the loop on it.</p>
+            <ul class="tags">
+              <li class="tag">PID · PI · PD+</li>
+              <li class="tag">State-space control</li>
+              <li class="tag">Inverse &amp; Lagrangian dynamics</li>
+              <li class="tag">Kinematics</li>
+              <li class="tag">MATLAB / Simulink</li>
+            </ul>
+          </article>
+          <article class="cap cap--focus reveal">
+            <p class="cap-layer">Autonomy · my focus</p>
+            <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="19" r="2" />
+                <circle cx="19" cy="5" r="2" />
+                <path d="M7 19h6a3.5 3.5 0 0 0 0-7h-2a3.5 3.5 0 0 1 0-7h6" />
+              </svg></div>
+            <h3>Planning &amp; robot software</h3>
+            <p>Deciding where a robot goes, and the software stack that gets it there.</p>
+            <ul class="tags">
+              <li class="tag">ROS 2 · Gazebo</li>
+              <li class="tag">Path planning (RRT)</li>
+              <li class="tag">Multi-robot formation control</li>
+              <li class="tag">OpenCV</li>
+              <li class="tag">Python · PyTorch</li>
+              <li class="tag">Git · Linux · Docker</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED RESEARCH ============ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Featured research</p>
+            <h2>Soft robot arms that can stand on their own</h2>
+          </div>
+          <a class="link-arrow" href="research.html">All research</a>
+        </div>
+        <article class="feature reveal">
+          <div class="feature-media">
+            <img src="assets/img/research/src-teaser.jpg" width="1600" height="962"
+              alt="Three soft robot limbs compared: one that failed the constraints droops, a sub-optimal one bends, and the optimal design stands upright"
+              loading="lazy">
+            <div class="feature-row">
+              <img src="assets/img/research/src-buckling-plot.jpg" width="1000" height="451"
+                alt="Plot of measured deflection versus limb height, with predicted buckling lengths" loading="lazy">
+              <img src="assets/img/research/src-force-plot-v7.jpg" width="885" height="291"
+                alt="Plot of blocking force versus input pressure" loading="lazy">
+            </div>
+          </div>
+          <div class="feature-body">
+            <span class="pub-badge">First-author · IEEE RA-L 2026</span>
+            <h3>Design Optimization for Large, High-Force Soft Robot Manipulators Under Gravity</h3>
+            <p>How large and strong can a soft robot arm be? I derived a closed-form optimization of the limb's geometry:
+              maximize blocking force, subject to a material budget and a no-buckling constraint, with no
+              finite-element iteration. To our knowledge, it is the first time a force-optimal geometry for a large soft
+              arm has been calculated analytically.</p>
+            <p>I built three 0.5 m prototypes and tested them with motion capture and force sensing. The model predicted
+              buckling height to within about 6%, and the optimal design produced the most force.</p>
+            <p class="cite">I. Cholaseuk et al., <em>IEEE Robotics and Automation Letters</em>, vol. 11, no. 10, pp.
+              11601–11608, Oct. 2026. Boston University Soft Robotics Control Lab, advised by Prof. Andrew Sabelhaus.
+              Figures © 2026 IEEE.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary btn--small" href="research.html#soft-robot-optimization">Read the project</a>
+              <a class="btn btn--small" href="https://ieeexplore.ieee.org/document/11661754" target="_blank"
+                rel="noopener">IEEE paper</a>
+              <a class="btn btn--small" href="https://arxiv.org/abs/2608.16728" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SELECTED PROJECTS ============ -->
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selected projects</p>
+            <h2>Robots I've designed, wired, coded and tuned</h2>
+          </div>
+          <a class="link-arrow" href="projects/index.html">All 17 projects</a>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-media contain"><img src="assets/img/projects/formation-python.png" width="800" height="701"
+                alt="Trajectories of three robots converging to a formation" loading="lazy"></div>
+            <div class="card-body">
+              <p class="card-meta">BU · Planning &amp; ROS 2 · 2024</p>
+              <h3><a href="projects/graduate.html#formation-control">Bearing-only formation control</a></h3>
+              <p>Implemented a published bearing-only formation controller, then built it closed-loop in ROS 2,
+                Gazebo and OpenCV.</p>
+              <ul class="tags">
+                <li class="tag">ROS 2</li>
+                <li class="tag">Gazebo</li>
+                <li class="tag">Multi-agent</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-media"><img src="assets/img/projects/walker.jpg" width="1280" height="960"
+                alt="Small two-legged walking robot with a webcam head and ultrasonic distance sensor" loading="lazy">
+            </div>
+            <div class="card-body">
+              <p class="card-meta">BU · Embedded systems · 2025</p>
+              <h3><a href="projects/graduate.html#walking-robot">Autonomous walking robot</a></h3>
+              <p>A three-servo walker run by a Linux kernel module I wrote in C, steering toward targets found by a
+                laptop vision system.</p>
+              <ul class="tags">
+                <li class="tag">C</li>
+                <li class="tag">Linux kernel</li>
+                <li class="tag">BeagleBone</li>
+                <li class="tag">OpenCV</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-media"><img src="assets/img/projects/needle-device.jpg" width="1280" height="1120"
+                alt="Handheld needle-stabilizing device inserting a needle into a foam block" loading="lazy"></div>
+            <div class="card-body">
+              <p class="card-meta">BU · Medical robotics · 2025</p>
+              <h3><a href="projects/graduate.html#needle-device">Needle-stabilizing device</a></h3>
+              <p>A handheld tool that holds a needle at the target angle with a PI controller, dual-IMU feedback and a
+                force-limit alert.</p>
+              <ul class="tags">
+                <li class="tag">PI control</li>
+                <li class="tag">IMU</li>
+                <li class="tag">Arduino C++</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-media contain"><img src="assets/img/projects/5dof-frames.png" width="1382" height="805"
+                alt="Coordinate frames assigned to each joint of a 5-DOF manipulator" loading="lazy"></div>
+            <div class="card-body">
+              <p class="card-meta">BU · Dynamics &amp; control · 2025</p>
+              <h3><a href="projects/graduate.html#manipulator-dynamics">5-DOF manipulator dynamics</a></h3>
+              <p>Derived the kinematics and Lagrangian dynamics of a 5-DOF arm, then simulated it under gravity with a
+                PD+ controller.</p>
+              <ul class="tags">
+                <li class="tag">PD+ control</li>
+                <li class="tag">Lagrangian</li>
+                <li class="tag">MATLAB</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-media"><img src="assets/img/projects/sleeve-card.jpg" width="1130" height="869"
+                alt="The haptic sleeve on a forearm with its LED strip lit, next to the pumps and circuit"
+                loading="lazy"></div>
+            <div class="card-body">
+              <p class="card-meta">BU · Haptics · 2025</p>
+              <h3><a href="projects/graduate.html#haptic-sleeve">Haptic feedback sleeve</a></h3>
+              <p>A pneumatic sleeve that inflates in step with the force a colonoscopy tool senses, using pumps, valves
+                and pressure sensors.</p>
+              <ul class="tags">
+                <li class="tag">Pneumatics</li>
+                <li class="tag">I²C sensors</li>
+                <li class="tag">Arduino</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-media contain"><img src="assets/img/projects/esbr-design.png" width="1280" height="715"
+                alt="Render of the earthworm robot: three silicone segments joined by Nitinol springs" loading="lazy">
+            </div>
+            <div class="card-body">
+              <p class="card-meta">Stevens · Senior design lead · 2023–24</p>
+              <h3><a href="projects/undergraduate.html#esbr">Earthworm soft-body robot</a></h3>
+              <p>Led a team of four building Nitinol-spring actuators for a clot-clearing soft robot, from heat
+                treatment to closed-loop control.</p>
+              <ul class="tags">
+                <li class="tag">Shape-memory alloy</li>
+                <li class="tag">Team lead</li>
+                <li class="tag">Feedback control</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE SNAPSHOT ============ -->
+    <section class="section">
+      <div class="wrap xp">
+        <div>
+          <p class="eyebrow">Experience</p>
+          <h2>Where control code meets real hardware</h2>
+          <p class="muted">PLCs, drives and HMIs on industrial equipment: the hardware side of the stack, at full scale.</p>
+        </div>
+        <div class="reveal">
+          <p class="xp-role">Automation Engineer</p>
+          <p class="xp-org">Novelis · Bay Minette, AL · June 2026 – present</p>
+          <ul class="check-list">
+            <li>Owned end-to-end deployment of three 5-axis, 55–65-ton overhead cranes to production: PLC-to-drive
+              PROFINET communications, drive actuation, control logic and safety interlocks</li>
+            <li>Led commissioning of the cooling towers, from electrical and automation startup to HMI and
+              engineering-station thin clients in the control rooms</li>
+            <li>Built live diagnostic HMI screens in Siemens WinCC Runtime that show sensor data and fault states, so
+              technicians troubleshoot faster</li>
+            <li>Drove Root-Cause Analysis (RCA) and Failure Mode and Effect Analysis (FMEA) across utility automation
+              and power distribution to eliminate repeat
+              failures</li>
+          </ul>
+          <a class="link-arrow" href="experience.html">Full experience &amp; skills</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ALWAYS LEARNING ============ -->
+    <section class="section section--ink">
+      <div class="wrap learn-grid">
+        <div>
+          <p class="eyebrow">Self-directed</p>
+          <h2>Always learning</h2>
+          <p class="lede">Most projects here started with something I didn't know yet. Right now that means going deeper
+            into robot software: ROS 2, C++ and planning. I teach myself what the work needs, and I write it down so the
+            next person doesn't have to start from zero.</p>
+          <a class="btn btn--small" style="border-color:#f6f1e7;color:#f6f1e7"
+            href="projects/self-directed.html">Self-directed projects</a>
+        </div>
+        <ol class="timeline">
+          <li class="reveal">
+            <time>Now · Dec 2026</time>
+            <h3>ROS 2 in C++, from ETH Zürich's course</h3>
+            <p>Working through <em>Programming for Robotics</em> on my own time: sensor synchronization, TF transforms,
+              Gazebo, and an RRT path planner served as a ROS 2 action.</p>
+          </li>
+          <li class="reveal">
+            <time>Mar 2026</time>
+            <h3>Characterizing a DC motor</h3>
+            <p>Measured speed with a magnetic encoder, current with an INA219 and torque with a pulley load:
+              characterizing the plant before closing the loop.</p>
+          </li>
+          <li class="reveal">
+            <time>Fall 2025</time>
+            <h3>My first deep-learning project</h3>
+            <p>Shrank a depth-estimation network with quantization-aware training for embedded use, and documented the
+              trade-offs I found.</p>
+          </li>
+          <li class="reveal">
+            <time>Fall 2024</time>
+            <h3>ROS 2 and Gazebo, self-taught</h3>
+            <p>Learned URDF, launch files and controllers from scratch to simulate a multi-robot formation-control
+              algorithm.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Education</p>
+        <div class="edu">
+          <div class="edu-item">
+            <time>2024 – Jan 2026</time>
+            <h3>M.S. Robotics &amp; Autonomous Systems</h3>
+            <p>Boston University · GPA 3.93 · Research in the Soft Robotics Control Lab</p>
+          </div>
+          <div class="edu-item">
+            <time>2020 – 2024</time>
+            <h3>B.E. Mechanical Engineering, Robotics concentration</h3>
+            <p>Stevens Institute of Technology · GPA 3.96 · Research in the ARMs Lab · Senior design team lead</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta grid-paper">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Let's build something that works</h2>
+          <p>I'm always happy to talk robotics, whether it's a project or a problem you're stuck on. I especially
+            enjoy talking about controls, planning and navigation.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" data-link="email" href="#">Email me</a>
+            <a class="btn" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+
+</html>

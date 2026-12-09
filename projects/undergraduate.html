@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-root="../">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Undergraduate projects (Stevens) — Isara (Tan) Cholaseuk</title>
+  <meta name="description"
+    content="Undergraduate engineering projects at Stevens Institute of Technology: earthworm soft-body robot (senior design lead), mobile robot path planning, mechatronic pet feeder, SAE Baja.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+
+<body data-page="projects">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head grid-paper">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Projects</a> / Undergraduate</p>
+        <p class="eyebrow">B.E. Mechanical Engineering, Robotics concentration · Stevens · 2020–2024</p>
+        <h1>Undergraduate projects</h1>
+        <p class="lede">Where I learned to lead a team, make parts with my hands, and get hardware working under a
+          deadline.</p>
+        <ul class="toc">
+          <li><a href="#esbr">Earthworm soft-body robot</a></li>
+          <li><a href="#path-planning">Mobile robot path planning</a></li>
+          <li><a href="#pet-feeder">Mechatronic pet feeder</a></li>
+          <li><a href="#baja">SAE Baja</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= ESBR ================= -->
+      <article class="project" id="esbr">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">Senior design · Fall 2023 – Spring 2024 · Team lead, team of 4</p>
+            <h2>Earthworm soft-body robot (ESBR)</h2>
+            <p class="summary">A scaled-up proof of concept for a soft robot that could one day crawl through blood
+              vessels to help clear blood clots, moved by Nitinol shape-memory springs.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://sites.google.com/view/earthwormsoftbodyrobot/" target="_blank"
+              rel="noopener">Team website</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--3">
+          <figure class="fig contain wide"><img src="../assets/img/projects/esbr-design.png" width="1280" height="715"
+              loading="lazy"
+              alt="Render of the final design: three translucent silicone segments linked by Nitinol springs">
+            <figcaption>Final design: silicone segments joined by Nitinol springs that contract when heated.
+            </figcaption>
+          </figure>
+          <figure class="fig"><img src="../assets/img/projects/esbr-sketch.jpg" width="1477" height="1108"
+              loading="lazy" alt="Hand-drawn first concept sketch with annotations">
+            <figcaption>My first concept sketch.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/esbr-fea.jpg" width="1424" height="811"
+              loading="lazy" alt="SolidWorks deformation simulation of the soft shell">
+            <figcaption>SolidWorks simulation of how the soft shell deforms.</figcaption>
+          </figure>
+          <figure class="fig tall"><img src="../assets/img/projects/esbr-springs.jpg" width="1108" height="1477"
+              loading="lazy" alt="Several Nitinol springs after heat treatment">
+            <figcaption>Nitinol springs I shape-set by heat treatment.</figcaption>
+          </figure>
+          <figure class="fig tall"><img src="../assets/img/projects/esbr-lathe.jpg" width="1108" height="1477"
+              loading="lazy" alt="Part being machined on a lathe">
+            <figcaption>Machining first spring mold on the lathe.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/esbr-actuator.jpg" width="1280" height="588"
+              loading="lazy" alt="Actuator prototype: springs between two printed end caps, wired for heating">
+            <figcaption>Actuator prototype: springs heated electrically to contract.</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Led a team of four from concept to a working prototype</li>
+              <li>Simulated soft-material deformation in Excel and SolidWorks and chose the soft exterior</li>
+              <li>Calculated the electrical power needed and made the Nitinol springs through heat treatment</li>
+              <li>Designed a closed-loop proportional controller using current feedback, then switched to TMP36
+                temperature sensors when the current loop proved too slow</li>
+            </ul>
+            <h3>Result</h3>
+            <p>We demonstrated the robot under open-loop control (fixed heating and cooling times) at the Stevens
+              Innovation Expo.</p>
+            <div class="learned">
+              <strong>What I learned</strong>
+              <p>Shape-memory actuators are slow and depend on temperature, so the sensor you feed back matters as much
+                as the control law. Changing from current to temperature feedback partway through the project was the
+                right call, and a lesson in letting test data change the plan.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Role</dt>
+              <dd>Team lead</dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Soft robotics</li>
+                  <li class="tag">Nitinol / SMA</li>
+                  <li class="tag">Material selection</li>
+                  <li class="tag">Power analysis</li>
+                  <li class="tag">SolidWorks simulation</li>
+                  <li class="tag">Silicone molding</li>
+                  <li class="tag">Machining</li>
+                  <li class="tag">Closed-loop control</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= PATH PLANNING ================= -->
+      <article class="project" id="path-planning">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">Robotics course · Fall 2023</p>
+            <h2>Mobile robot path planning in Simulink</h2>
+            <p class="summary">A simulated robot that finds colored balls, avoids obstacles and delivers each ball to
+              its matching goal, using a state machine I designed.</p>
+          </div>
+        </div>
+
+        <div class="gallery gallery--3">
+          <figure class="fig contain"><img src="../assets/img/projects/pathplan-arena.png" width="608" height="473"
+              loading="lazy" alt="Top-down arena map with three colored goal zones">
+            <figcaption>Arena with color-coded goal zones.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/pathplan-stateflow.png" width="461" height="461"
+              loading="lazy" alt="Stateflow chart with states: found ball, turn left, turn right, go forward, done">
+            <figcaption>The Stateflow logic I wrote to steer the robot to each goal.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/pathplan-sim.png" width="359" height="387"
+              loading="lazy" alt="Simulation views of the robot navigating">
+            <figcaption>The robot navigating in the simulator.</figcaption>
+          </figure>
+        </div>
+        <div class="project-body">
+          <div>
+            <p>Using MATLAB's Mobile Robotics Playground and Simulink, I combined distance and color sensing with a
+              Stateflow controller that handles object detection, obstacle avoidance and moving to each goal.</p>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">MATLAB</li>
+                  <li class="tag">Simulink</li>
+                  <li class="tag">Stateflow</li>
+                  <li class="tag">Mobile robots</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= PET FEEDER ================= -->
+      <article class="project" id="pet-feeder">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">Mechatronics · Spring 2023 · Team lead, team of 3</p>
+            <h2>Semi-automatic pet feeder</h2>
+            <p class="summary">A machine that refills food and water and plays fetch: a distance sensor triggers a
+              catapult when a pet comes close.</p>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig tall"><img src="../assets/img/projects/petfeeder-circuit.jpg" width="900" height="1600"
+              loading="lazy" alt="Breadboards, microcontroller and servos wired on a lab bench">
+            <figcaption>Integrating the sensors, servos and microcontroller.</figcaption>
+          </figure>
+          <figure class="fig tall"><img src="../assets/img/projects/petfeeder-catapult.jpg" width="900" height="1600"
+              loading="lazy" alt="Cardboard prototype of the servo-driven ball catapult">
+            <figcaption>Catapult prototype that launches a ball when a pet is nearby.</figcaption>
+          </figure>
+        </div>
+        <div class="project-body">
+          <div>
+            <p>I led a team of three and designed the electronics and software from component datasheets. The PIC16F88
+              microcontroller, programmed in PicBasic Pro, reads push buttons and an analog distance sensor, detects and
+              refills food and water (tested with dummy weights), and fires the catapult.</p>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Role</dt>
+              <dd>Team lead</dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Microcontrollers</li>
+                  <li class="tag">Digital / analog sensors</li>
+                  <li class="tag">Servos</li>
+                  <li class="tag">Datasheets</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= BAJA ================= -->
+      <article class="project" id="baja">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">SAE Baja club · Spring 2022 – Spring 2023 · Chassis &amp; ergonomics team</p>
+            <h2>SAE Baja off-road vehicle</h2>
+            <p class="summary">Designing, building and fixing an off-road car through a full competition weekend.</p>
+          </div>
+        </div>
+
+        <div class="gallery gallery--3">
+          <figure class="fig"><img src="../assets/img/projects/baja-race.jpg" width="1600" height="1067" loading="lazy"
+              alt="The team's Baja car driving on a dirt course">
+            <figcaption>Our car on course at the 2022 competition.</figcaption>
+          </figure>
+          <figure class="fig"><img src="../assets/img/projects/baja-repair.jpg" width="1600" height="1067"
+              loading="lazy" alt="Team members repairing parts under work lights at night">
+            <figcaption>Late-night repairs between events.</figcaption>
+          </figure>
+          <figure class="fig"><img src="../assets/img/projects/baja-team.jpg" width="1600" height="1067" loading="lazy"
+              alt="The Stevens Baja team posing with their car">
+            <figcaption>The team. I was also the event photographer, so these are my shots.</figcaption>
+          </figure>
+        </div>
+        <div class="project-body">
+          <div>
+            <p>On the chassis and ergonomics team I helped design the pedal subsystem in SolidWorks and build the frame.
+              At the 2022 SAE Baja competition, parts kept breaking during performance testing. We fixed every one of
+              them and completed every event.</p>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">SolidWorks</li>
+                  <li class="tag">Manufacturing</li>
+                  <li class="tag">Machining</li>
+                  <li class="tag">Problem solving</li>
+                  <li class="tag">Photography</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+
+</html>

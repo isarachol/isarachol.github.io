@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-root="../">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-directed projects — Isara (Tan) Cholaseuk</title>
+  <meta name="description"
+    content="Things I build and learn on my own time: ROS 2 in C++, DC motor characterization, and small hardware builds.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+
+<body data-page="projects">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head grid-paper">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Projects</a> / Self-directed</p>
+        <p class="eyebrow">On my own time</p>
+        <h1>Self-directed projects</h1>
+        <p class="lede">No grade, no deadline: just things I wanted to understand better. This is where I keep
+          sharpening the skills my day job and coursework touch on.</p>
+        <ul class="toc">
+          <li><a href="#ros2-course">ROS 2 in C++</a></li>
+          <li><a href="#dc-motor">DC motor characterization</a></li>
+          <li><a href="#fidget-light">Fidget light</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= ROS 2 COURSE ================= -->
+      <article class="project" id="ros2-course">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">In progress · 2026 · Individual</p>
+            <h2>ROS 2 in C++: ETH Zürich's Programming for Robotics</h2>
+            <p class="summary">Working through ETH Zürich's public ROS course in its ROS 2 Jazzy Docker environment,
+              writing every exercise as a C++ package.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://github.com/isarachol/ros2-course-solutions" target="_blank"
+              rel="noopener">My solutions</a>
+            <a class="btn btn--small" href="https://rsl.ethz.ch/education-students/lectures/ros.html" target="_blank"
+              rel="noopener">Course</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--3">
+          <figure class="fig contain"><img src="../assets/img/projects/ros-urdf-rviz.png" width="1199" height="867"
+              loading="lazy" alt="RViz showing a red four-wheeled robot model with coordinate axes on each wheel">
+            <figcaption>The wheeled robot I described in URDF and xacro, with its TF frames shown in RViz.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/ros-gazebo-world.png" width="1000" height="824"
+              loading="lazy" alt="Gazebo simulation: the small robot in a walled arena with a large green pole">
+            <figcaption>The robot spawned in a Gazebo world with walls and poles.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/ros-rrt-rviz.png" width="544" height="685"
+              loading="lazy"
+              alt="RViz grid with a blue start point, a red goal point and a green path growing between them">
+            <figcaption>My RRT planner in RViz: the path (green) grows from the start (blue) toward the goal (red),
+              streamed as action feedback.</figcaption>
+          </figure>
+        </div>
+        <div class="project-body">
+          <div>
+            <p>Three workspaces so far, each building on the last:</p>
+            <h3>Sensor data</h3>
+            <ul>
+              <li>Recorded and analyzed sensor data with <code>ros2 bag</code></li>
+              <li>Wrote nodes that clip laser readings, add timestamps through a custom message type, and synchronize
+                two topics published at different rates</li>
+            </ul>
+            <h3>Simulation</h3>
+            <ul>
+              <li>Described a wheeled robot in URDF, simplified it with xacro, and spawned it in Gazebo</li>
+              <li>Used <code>tf2</code> to compute the robot's global pose from its GPS link and publish it on
+                <code>/tf</code></li>
+            </ul>
+            <h3>Path planning</h3>
+            <ul>
+              <li>Implemented an RRT (rapidly-exploring random tree) planner in C++</li>
+              <li>Exposed it as a ROS 2 action server with parameters, live feedback and a client that reports success
+                or failure</li>
+            </ul>
+            <div class="learned">
+              <strong>Why I'm doing this</strong>
+              <p>I picked up ROS 2 piece by piece through earlier projects. This course fills the gaps properly, in C++,
+                the way production robot code is usually written.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">ROS 2 Jazzy</li>
+                  <li class="tag">C++</li>
+                  <li class="tag">tf2</li>
+                  <li class="tag">URDF · xacro</li>
+                  <li class="tag">Gazebo</li>
+                  <li class="tag">RRT planning</li>
+                  <li class="tag">Docker</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= DC MOTOR ================= -->
+      <article class="project" id="dc-motor">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">Spring 2026 · Individual</p>
+            <h2>DC motor characterization</h2>
+            <p class="summary">Before you can control a motor well, you need to know it. I built a small bench setup to
+              measure a DC motor's speed, current and torque.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://github.com/isarachol/Motor-Encoder" target="_blank"
+              rel="noopener">Code &amp; CAD</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig tall"><img src="../assets/img/projects/motor-rig.jpg" width="1237" height="1600"
+              loading="lazy"
+              alt="Blue 3D-printed motor fixture on a dresser, winding a line that lifts a small water bottle">
+            <figcaption>Torque test: the motor winds the line onto its pulley to lift a hanging load.</figcaption>
+          </figure>
+          <figure class="fig tall"><img src="../assets/img/projects/motor-fixture.jpg" width="1200" height="1600"
+              loading="lazy"
+              alt="Close-up of the 3D-printed motor mount with pulleys, wired to a breadboard with the driver and sensor boards">
+            <figcaption>The 3D-printed motor mount and pulleys, wired to the motor driver and sensors on the breadboard.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>What I built</h3>
+            <ul>
+              <li><strong>Speed:</strong> an AS5600 magnetic encoder on a 3D-printed magnet holder. I benchmarked its
+                read rate (about 2 kHz) and wrote an instantaneous speed estimate that handles the angle wrap-around
+              </li>
+              <li><strong>Current and power:</strong> an INA219 sensor logs bus voltage, shunt current and power while
+                the motor runs</li>
+              <li><strong>Torque:</strong> the motor winds a rope onto a small pulley to lift a load, and the run ends
+                automatically once the rope is fully wound, tracked by the encoder</li>
+            </ul>
+            <h3>Results</h3>
+            <p>At 12 V, I hung seven loads from the pulley and ran three trials at each. Speed falls and current rises
+              in straight lines with torque, as the DC motor model predicts, which gives the motor's no-load speed,
+              stall torque and current slope directly from the fits.</p>
+            <figure class="fig natural"><img src="../assets/img/projects/motor-curves.png" width="1600" height="576"
+                loading="lazy"
+                alt="Two plots against torque from 0 to 60 mN·m. Speed falls linearly from about 2,650 rpm to a fitted stall near 59 mN·m. Current rises linearly from about 316 mA by about 12 mA per mN·m.">
+              <figcaption>Torque–speed test at 12 V: faint dots are individual readings, solid dots are means, dashed
+                lines are linear fits.</figcaption>
+            </figure>
+            <div class="learned">
+              <strong>What's next</strong>
+              <p>Turn these fits into a motor model, then design and tune a speed controller against it.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Hardware</dt>
+              <dd>DC motor, L293D, AS5600 encoder, INA219, 3D-printed fixtures (Onshape)</dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">System identification</li>
+                  <li class="tag">Encoders</li>
+                  <li class="tag">Arduino C++</li>
+                  <li class="tag">Test fixture design</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= FIDGET LIGHT ================= -->
+      <article class="project" id="fidget-light">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">2026 · Gift build</p>
+            <h2>Mushroom fidget light</h2>
+            <p class="summary">A clicky desk toy that glows when pressed, designed and printed as a gift, with a switch
+              I made from scratch.</p>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig"><img src="../assets/img/projects/fidget-light.jpg" width="412" height="698" loading="lazy"
+              alt="Finished mushroom-shaped fidget light glowing orange as a finger presses its cap">
+            <figcaption>Finished build. Press the cap and the translucent white ASA glows.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/fidget-section.png" width="705" height="724"
+              loading="lazy"
+              alt="Section view of the CAD model: mushroom cap over the switch, LED and battery stacked inside the base">
+            <figcaption>Section view of the Onshape model: the cap, switch and battery stacked inside the base.
+            </figcaption>
+          </figure>
+          <figure class="fig"><img src="../assets/img/projects/fidget-switch.jpg" width="1600" height="1600"
+              loading="lazy"
+              alt="Custom 3D-printed switch seated in the round base, with bent solid-wire contacts inside and a small spring beside it">
+            <figcaption>Custom switch seated in the base: solid wire embedded in the print makes a firm contact when
+              pressed.</figcaption>
+          </figure>
+          <figure class="fig"><img src="../assets/img/projects/fidget-inside.jpg" width="1600" height="1600"
+              loading="lazy" alt="Disassembled base showing the coin-cell battery holder">
+            <figcaption>The base and battery holder. The negative terminal melted into the plastic: lesson learned.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="project-body">
+          <div>
+            <p>Modeled in Onshape and 3D printed in ABS, with white ASA for the glowing cap. The circuit is a CR2032
+              coin cell, a yellow LED and a 500 Ω resistor, closed by a switch built into the print. The spring came
+              from a ballpoint pen.</p>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Onshape</li>
+                  <li class="tag">3D printing</li>
+                  <li class="tag">Circuit design</li>
+                  <li class="tag">Prototyping</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+
+</html>

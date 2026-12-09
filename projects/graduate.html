@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-root="../">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graduate projects (Boston University) — Isara (Tan) Cholaseuk</title>
+  <meta name="description"
+    content="Graduate robotics projects at Boston University: walking robot with a Linux kernel driver, manipulator dynamics, PI-controlled medical device, haptic sleeve, formation control, quantized depth estimation.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+
+<body data-page="projects">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head grid-paper">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Projects</a> / Graduate</p>
+        <p class="eyebrow">M.S. Robotics &amp; Autonomous Systems · Boston University · 2024–2026</p>
+        <h1>Graduate projects</h1>
+        <p class="lede">Course and team projects where I went deeper into embedded Linux, dynamics, feedback control and
+          robot software.</p>
+        <ul class="toc">
+          <li><a href="#walking-robot">Walking robot</a></li>
+          <li><a href="#manipulator-dynamics">5-DOF dynamics</a></li>
+          <li><a href="#needle-device">Needle stabilizer</a></li>
+          <li><a href="#haptic-sleeve">Haptic sleeve</a></li>
+          <li><a href="#formation-control">Formation control</a></li>
+          <li><a href="#depth-qat">Quantized depth estimation</a></li>
+          <li><a href="#outlier-svm">Outlier detection + SVM</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= WALKING ROBOT ================= -->
+      <article class="project" id="walking-robot">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">EC535 Embedded Systems · Fall 2025 · Team of 2</p>
+            <h2>Autonomous walking robot</h2>
+            <p class="summary">A small legged robot that walks toward a chosen object and stops for obstacles, driven by
+              a Linux kernel module I wrote in C.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--primary btn--small" href="https://www.youtube.com/watch?v=4r_WLDysyvo" target="_blank"
+              rel="noopener">Watch demo</a>
+            <a class="btn btn--small" href="https://github.com/isarachol/EC535_FINAL_PROJECT" target="_blank"
+              rel="noopener">Code &amp; CAD</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig"><img src="../assets/img/projects/walker.jpg" width="1280" height="960" loading="lazy"
+              alt="Two-legged walking robot with webcam head, ultrasonic sensor and steering wheel">
+            <figcaption>Two legs on four-bar linkages plus a steering wheel: three servos in total.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/walker-wiring.png" width="1280" height="803"
+              loading="lazy"
+              alt="Wiring diagram: BeagleBone Black connected to three servos and an HC-SR04 sensor through a voltage divider">
+            <figcaption>Wiring: BeagleBone Black, three servos, and an HC-SR04 distance sensor behind a voltage divider.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>How it works</h3>
+            <p>A laptop runs C++/OpenCV to find a chosen object by shape and color, and sends a direction command over
+              TCP/IP to a BeagleBone Black. A userspace program passes the command to a kernel module, which generates
+              the walking gait, steers, and stops the moment the distance sensor sees an obstacle.</p>
+            <h3>My part</h3>
+            <ul>
+              <li>Designed the mechanism: two legs on four-bar linkages plus one steering wheel, using only three servos
+              </li>
+              <li>Designed the circuit and wiring</li>
+              <li>Wrote the Linux kernel driver in C: hardware PWM for three servos, gait timing, interrupt-driven
+                ultrasonic distance sensing, and the character-device interface that receives commands</li>
+            </ul>
+            <div class="learned">
+              <strong>What I learned</strong>
+              <p>Writing a driver means owning timing and interrupts yourself. Handling the obstacle interrupt safely
+                alongside the gait loop taught me more about real-time behavior than any simulation had.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Hardware</dt>
+              <dd>BeagleBone Black, 3 servos, HC-SR04, USB webcam</dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">C</li>
+                  <li class="tag">Linux device drivers</li>
+                  <li class="tag">Embedded Linux</li>
+                  <li class="tag">C++ · OpenCV</li>
+                  <li class="tag">Mechanism design</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= 5-DOF ================= -->
+      <article class="project" id="manipulator-dynamics">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">Dynamics course · Fall 2025 · Individual</p>
+            <h2>Inverse dynamics control of a 5-DOF manipulator</h2>
+            <p class="summary">From joint frames to equations of motion to a working controller, all derived and
+              simulated by hand in MATLAB.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://github.com/isarachol/Single_legged_robot_simulation" target="_blank"
+              rel="noopener">Code</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig contain"><img src="../assets/img/projects/5dof-frames.png" width="1382" height="805"
+              loading="lazy" alt="Side view of the manipulator with numbered joint frames">
+            <figcaption>Joint frames used to derive the forward kinematics.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/5dof-sim.png" width="1280" height="1101"
+              loading="lazy" alt="3D MATLAB plot of the simulated manipulator">
+            <figcaption>Simulated arm in MATLAB, moving under gravity with the PD+ controller.</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>Why</h3>
+            <p>Legged robots handle rough terrain better than wheels, but the contact dynamics make them hard to model.
+              To build the foundations first, I modeled a single leg as a 5-DOF manipulator.</p>
+            <h3>What I did</h3>
+            <ul>
+              <li>Designed the 5-DOF arm and derived its forward kinematics</li>
+              <li>Derived the equations of motion with Lagrangian dynamics</li>
+              <li>Designed a model-based inverse dynamics (PD+) controller for joint-space position control, and
+                analyzed joint motion and actuator torque in simulation, with and without gravity</li>
+            </ul>
+            <h3>Result</h3>
+            <p>The controller tracked the target with a small steady-state error. The simulation ran offline, so it
+              isn't fast enough for real-time use yet.</p>
+            <div class="learned">
+              <strong>What's next</strong>
+              <p>Find the root cause of the steady-state error and fix it, speed up the dynamics computation for online
+                use, try trajectory control, and test it on hardware.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Nonlinear control</li>
+                  <li class="tag">PD+ control</li>
+                  <li class="tag">Lagrangian dynamics</li>
+                  <li class="tag">Manipulator kinematics</li>
+                  <li class="tag">MATLAB</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= NEEDLE ================= -->
+      <article class="project" id="needle-device">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">ME571 Medical Robotics · Spring 2025 · Team project</p>
+            <h2>Self-stabilizing surgical insertion device</h2>
+            <p class="summary">A handheld trainer that shows medical students their insertion angle and force, and
+              actively holds the needle at the target angle.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://github.com/isarachol/Stabilizing_Biopsy_Insertion_PI_Controller"
+              target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig"><img src="../assets/img/projects/needle-device.jpg" width="1280" height="1120"
+              loading="lazy" alt="Hand holding the device as its needle enters a foam block">
+            <figcaption>The device in use on a foam tissue stand-in. The display shows angle error and applied force.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Designed the circuit: two IMUs on a 400 kHz I²C bus for orientation, a force sensor, and a stepper
+                motor to correct the angle</li>
+              <li>Wrote a 1-DOF PI stabilization controller in Arduino C++ that fuses both IMUs and holds the needle at
+                the target angle</li>
+              <li>Added a safety alert when insertion force passes 5 N</li>
+              <li>Evaluated angle tracking and insertion force on soft-tissue foam, and measured usability with the NASA
+                Task Load Index (NASA-TLX)</li>
+            </ul>
+            <h3>Result and limits</h3>
+            <p>The controller held the angle, but the orientation came from gyroscope rates, so it drifted over time and
+              fast movements made it worse. It also corrects only one axis, and the target angle is hard-coded.</p>
+            <div class="learned">
+              <strong>What I'd do differently</strong>
+              <p>Add an absolute homing position (maybe a limit switch), fuse the accelerometer and magnetometer with
+                the
+                gyro for an absolute orientation estimate, try full
+                PID for fast motions, and add more degrees of freedom and a way to set the target angle.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">PI control</li>
+                  <li class="tag">IMU · I²C</li>
+                  <li class="tag">Stepper motors</li>
+                  <li class="tag">Usability testing</li>
+                  <li class="tag">C++ · Arduino</li>
+                  <li class="tag">System design</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= HAPTIC SLEEVE ================= -->
+      <article class="project" id="haptic-sleeve">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">ME571 Medical Robotics · Spring 2025 · Team project</p>
+            <h2>Haptic feedback sleeve for colonoscopy</h2>
+            <p class="summary">A wearable that lets a clinician feel the force on a colonoscope: the harder the tool
+              presses, the more the sleeve inflates.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://github.com/isarachol/Medical-Robotic-Sleeve" target="_blank"
+              rel="noopener">Code &amp; demo video</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig"><img src="../assets/img/projects/sleeve-test.jpg" width="1600" height="738" loading="lazy"
+              alt="The sleeve worn on a forearm with its LED strip lit, while a hand presses the force-sensor board; pumps and the circuit sit on the bench">
+            <figcaption>Bench test: pressing the force sensors inflates the sleeve, and the LED strip shows the force.
+            </figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/sleeve-schematic.png" width="1600" height="970"
+              loading="lazy"
+              alt="Schematic: Arduino Uno reads two force sensors and two pressure sensors, and drives two pumps and two solenoid valves through TIP120 transistors">
+            <figcaption>System schematic: two force sensors in, two pump-and-valve channels out, plus an LED force bar.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>How it works</h3>
+            <p>Force-sensitive resistors measure the force on the tool. For each of two channels, an Arduino Uno
+              compares the sleeve's pressure (from an MPRLS sensor) with a target set by that force, then runs a pump or
+              opens a solenoid valve to close the gap. An LED strip shows the force at a glance.</p>
+            <h3>My part</h3>
+            <p>I designed the electrical system and wrote the firmware.</p>
+            <h3>Engineering details</h3>
+            <ul>
+              <li>Both pressure sensors share one fixed I²C address, so the firmware wakes each sensor in turn using its
+                reset pin</li>
+              <li>Pumps and valves are switched through TIP120 transistors with flyback diodes</li>
+            </ul>
+            <div class="learned">
+              <strong>What I'd do differently</strong>
+              <p>Calibrate the force-to-pressure mapping automatically, close both valves before reading so pressure is
+                measured statically (less jumping), move to a PCB, and add channels for more directions.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Role</dt>
+              <dd>Electrical design and firmware</dd>
+              <dt>Hardware</dt>
+              <dd>Arduino Uno, FSRs, MPRLS pressure sensors, pumps, solenoid valves, WS2812B LEDs</dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Haptics</li>
+                  <li class="tag">Pneumatics</li>
+                  <li class="tag">I²C</li>
+                  <li class="tag">Circuit design</li>
+                  <li class="tag">Arduino C++</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= FORMATION CONTROL ================= -->
+      <article class="project" id="formation-control">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">ME570 Robot Motion Planning · Fall 2024 · Team project</p>
+            <h2>Bearing-only multi-robot formation control</h2>
+            <p class="summary">Three robots arranging themselves into a triangle using only the directions to their
+              neighbors, tested in Python and then rebuilt in ROS 2 and Gazebo.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://github.com/isarachol/multiagent_formation_control" target="_blank"
+              rel="noopener">ROS 2 package</a>
+            <a class="btn btn--small" href="https://ieeexplore.ieee.org/document/7798527" target="_blank"
+              rel="noopener">Base paper</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig contain"><img src="../assets/img/projects/formation-python.png" width="800" height="701"
+              loading="lazy" alt="Plot of three robot trajectories converging into a formation">
+            <figcaption>Python simulation: three robots start at random positions and converge to the target triangle.
+            </figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/formation-gazebo.png" width="841" height="764"
+              loading="lazy" alt="Wheeled robot with a camera in a Gazebo simulation">
+            <figcaption>The differential-drive robot I built in URDF, running in Gazebo.</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Implemented a published bearing-only formation controller in Python that takes three
+                desired angles, spawns three robots at random, and moves them along the gradient of the bearing error
+              </li>
+              <li>Tested convergence across different target triangles over 1,000 random starts: 67% reached the target
+                formation</li>
+              <li>Learned ROS 2 Humble and Gazebo to build a closed-loop multi-robot simulation: URDF robots with plugin
+                controllers, ROS 2 controller nodes and launch files, and an OpenCV pipeline that detects neighboring
+                robots and extracts their bearings</li>
+            </ul>
+            <div class="learned">
+              <strong>What next</strong>
+              <p>Find out why a third of the random starts failed to converge.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Based on</dt>
+              <dd>R. Tron, J. Thomas, G. Loianno, K. Daniilidis and V. Kumar, "Bearing-only formation control with
+                auxiliary distance measurements, leaders, and collision avoidance," IEEE CDC 2016, pp. 1806–1813.
+                <a href="https://ieeexplore.ieee.org/document/7798527" target="_blank"
+                  rel="noopener">doi:10.1109/CDC.2016.7798527</a>
+              </dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Multi-agent systems</li>
+                  <li class="tag">Python</li>
+                  <li class="tag">ROS 2</li>
+                  <li class="tag">Gazebo</li>
+                  <li class="tag">URDF</li>
+                  <li class="tag">OpenCV</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= QAT ================= -->
+      <article class="project" id="depth-qat">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">CS523 Deep Learning · Fall 2025 · Individual</p>
+            <h2>Quantization-aware training for monocular depth estimation</h2>
+            <p class="summary">Shrinking a depth-estimation network (Depth Anything V2) so it could fit on embedded
+              hardware, and measuring what that costs.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://github.com/isarachol/Depth-Anything-V2" target="_blank"
+              rel="noopener">Code</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--2">
+          <figure class="fig contain"><img src="../assets/img/projects/qat-ground-truth.png" width="1222" height="844"
+              loading="lazy" alt="Ground-truth depth map of an office scene">
+            <figcaption>Ground-truth depth of an indoor office scene from Apple's <a
+                href="https://github.com/apple/ml-hypersim" target="_blank" rel="noopener">Hypersim</a> dataset (CC
+              BY-SA 3.0).</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="../assets/img/projects/qat-quantized.png" width="1232" height="844"
+              loading="lazy" alt="Depth map predicted by the quantized model">
+            <figcaption>Prediction from the quantized model.</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>What I did</h3>
+            <p>Robots that use a single camera to judge distance need depth networks, which are too large for most
+              embedded boards. I fine-tuned Depth Anything V2 with quantization-aware training in PyTorch, using int4
+              for the static weights and int8 for the dynamic values.</p>
+            <h3>Result</h3>
+            <p>The quantized model used <strong>60% less memory</strong>, but inference took about 20% longer and
+              accuracy dropped.</p>
+            <div class="learned">
+              <strong>What I learned</strong>
+              <p>This was my first deep-learning project. Smaller isn't automatically faster: without hardware kernels
+                for low-bit math, quantization can save memory and still cost speed. I'd profile on the target board
+                next.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Based on</dt>
+              <dd>L. Yang, B. Kang, Z. Huang, Z. Zhao, X. Xu, J. Feng and H. Zhao, "Depth Anything V2," NeurIPS 2024.
+                <a href="https://arxiv.org/abs/2406.09414" target="_blank" rel="noopener">arXiv:2406.09414</a>
+              </dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">PyTorch</li>
+                  <li class="tag">Quantization</li>
+                  <li class="tag">Deep learning</li>
+                  <li class="tag">Computer vision</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= FBOD SVM ================= -->
+      <article class="project" id="outlier-svm">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">EC503 Learning from Data · Fall 2024 · Team project</p>
+            <h2>Outlier filtering + SVM classification</h2>
+            <p class="summary">Showing that filtering outliers from real-world data improves a soft-margin SVM
+              classifier.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://github.com/isarachol/EC503-Fluctuation-based-Outlier-Detection"
+              target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div>
+            <p>We wrote MATLAB functions to load a real-world dataset, filter outliers with fluctuation-based outlier
+              detection (FBOD), and train a soft-margin SVM with stochastic sub-gradient descent. As expected, filtering
+              first improved the test accuracy compared with the SVM alone.</p>
+            <figure class="fig contain" style="margin-top:1rem"><img src="../assets/img/projects/fbod-svm.jpg"
+                width="1280" height="487" loading="lazy"
+                alt="Two plots: sorted outlier factors, and classification accuracy as the threshold changes">
+              <figcaption>Sorted outlier scores (left) and test accuracy as the outlier threshold changes (right).
+              </figcaption>
+            </figure>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Based on</dt>
+              <dd>X. Du, E. Zuo, Z. Chu, Z. He and J. Yu, "Fluctuation-based outlier detection," <em>Scientific
+                  Reports</em>, vol. 13, 2408, 2023. <a href="https://www.nature.com/articles/s41598-023-29549-1"
+                  target="_blank" rel="noopener">doi:10.1038/s41598-023-29549-1</a></dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Machine learning</li>
+                  <li class="tag">MATLAB</li>
+                  <li class="tag">Optimization</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-root="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Isara (Tan) Cholaseuk</title>
+  <meta name="description"
+    content="Soft robot design optimization (IEEE RA-L 2026, Boston University) and continuum robot hardware (Stevens ARMs Lab).">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body data-page="research">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head grid-paper">
+      <div class="wrap">
+        <p class="eyebrow">Research</p>
+        <h1>Research</h1>
+        <p class="lede">Two labs, one thread: building robots that are soft or flexible enough to be safe, yet strong
+          and well-instrumented enough to be useful.</p>
+        <ul class="toc">
+          <li><a href="#soft-robot-optimization">Soft robot design optimization · BU</a></li>
+          <li><a href="#continuum-arm">Continuum robot arm · Stevens</a></li>
+          <li><a href="#cystoscope">Robotic cystoscope device · Stevens</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= SRC LAB ================= -->
+      <article class="project" id="soft-robot-optimization">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">Soft Robotics Control Lab · Boston University · Jan 2025 – Apr 2026</p>
+            <h2>Design optimization for large, high-force soft robot arms under gravity</h2>
+            <p class="summary">A closed-form way to pick the soft-limb geometry that gives the most force without
+              buckling under its own weight, so designers can tell before building whether a large soft arm is viable.
+              Published as first author in IEEE RA-L.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--primary btn--small" href="https://ieeexplore.ieee.org/document/11661754" target="_blank"
+              rel="noopener">IEEE paper</a>
+            <a class="btn btn--small" href="https://arxiv.org/abs/2608.16728" target="_blank" rel="noopener">arXiv</a>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>Why it matters</h3>
+            <p>How large can a soft robot be? Soft arms are attractive for human-scale work such as healthcare
+              assistance, but large ones usually add rigid parts, avoid holding up their own weight, or end up bulky or
+              slow. Until now there was no systematic way to tell, before building anything, whether a soft design could
+              be both arm-sized and strong.</p>
+            <p>This work answers that for a given class of designs. To our knowledge, it is the first time the
+              force-optimal geometry of a large soft robot arm has been calculated analytically.</p>
+            <div class="gallery inline-figs">
+              <figure class="fig natural"><img src="assets/img/research/src-teaser.jpg" width="1600" height="962" loading="lazy"
+                  alt="Three soft limbs side by side: one violating the constraints droops, a sub-optimal design bends, and the optimal design stands upright">
+                <figcaption>The result in one picture: a limb that violates the constraints collapses, a sub-optimal one bends, and the optimal design stands upright.</figcaption>
+              </figure>
+            </div>
+
+            <h3>The idea</h3>
+            <p>I posed limb design as an optimization problem:</p>
+            <ul>
+              <li><strong>Maximize</strong> blocking force, the force the tip pushes with when held in place</li>
+              <li><strong>Subject to</strong> a fixed amount of material, and a minimum length the limb must reach
+                without buckling under its own weight</li>
+            </ul>
+            <p>Past approaches iterate finite-element simulations until they reach a local optimum, and the answer only
+              applies to that one robot. The paper proves that if the feasible designs form a convex set and force
+              increases with every design variable, the optimum must sit on a constraint boundary. The best design can
+              then be solved in closed form, with no iteration and no need to calibrate the force model. The formulation
+              doesn't depend on how the limb is actuated, so the idea can carry over to other soft arms.</p>
+            <p>Applied to a three-sided PneuNet limb about the length of a human arm (0.49 m) and made from 1.04 kg of
+              silicone, the feasible chamber width is 36.7–45.2 mm, with the optimum at the upper bound.</p>
+            <div class="gallery inline-figs">
+              <figure class="fig natural"><img src="assets/img/research/src-geometry.jpg" width="1000" height="599" loading="lazy"
+                  alt="Labeled drawing of the PneuNet chamber geometry and cross sections">
+                <figcaption>Design variables: chamber geometry and the limb's cross-sections. Chamber width is the variable being optimized.</figcaption>
+              </figure>
+            </div>
+
+            <h3>Design and fabrication</h3>
+            <ul>
+              <li>Designed the limbs in Onshape and extended the lab's silicone casting process: three molding steps,
+                with the limb cast in three segments because it is longer than the 3D printer's bed</li>
+              <li>Built three prototypes: the optimal limb (built at 45 mm), a sub-optimal 40 mm one, and a 30 mm one
+                that breaks the buckling constraint</li>
+            </ul>
+            <div class="gallery inline-figs gallery--2">
+              <figure class="fig tall contain"><img src="assets/img/research/src-fabrication.png" width="1000" height="1000" loading="lazy"
+                  alt="Four-step fabrication diagram: casting chambers, overmolding the seal, joining three PneuNets into one limb">
+                <figcaption>Fabrication: cast the chambers, overmold a seal to make each one-sided PneuNet, then join three into one limb.</figcaption>
+              </figure>
+              <figure class="fig tall"><img src="assets/img/research/src-upright.jpg" width="1108" height="1477" loading="lazy"
+                  alt="Tall purple soft limb standing upright on a test stand in a motion-capture arena, with reflective markers at its tip and base">
+                <figcaption>A finished prototype standing upright in the motion-capture arena, with markers at the tip and base.</figcaption>
+              </figure>
+            </div>
+
+            <h3>Experiment 1: buckling under gravity</h3>
+            <p>I measured the buckling length of each limb with 120 Hz OptiTrack motion capture, shortening its free
+              length with chamber clamps. The predicted maximum height was off by <strong>at most 3.5 cm</strong> on
+              these half-meter limbs, about 6% of their height.</p>
+            <div class="gallery inline-figs">
+              <figure class="fig natural"><img src="assets/img/research/src-buckling-test.jpg" width="1000" height="489" loading="lazy"
+                  alt="Buckling test photos with reflective markers measuring tip deflection">
+                <figcaption>Self-buckling test: clamps change the free length, and OptiTrack markers measure tip deflection δ.</figcaption>
+              </figure>
+              <figure class="fig natural"><img src="assets/img/research/src-buckling-plot.jpg" width="1000" height="451" loading="lazy"
+                  alt="Plot of deflection versus limb height for three widths, with predicted buckling lengths marked">
+                <figcaption>Tip deflection against height. Crosses mark where each limb buckles; dashed lines are the model's prediction.</figcaption>
+              </figure>
+            </div>
+
+            <h3>Experiment 2: blocking force</h3>
+            <p>I measured blocking force against pressure (0–29 kPa) on a pneumatic rig with an Arduino Mega, a
+              pressure sensor and a strain-gauge force sensor. Above a small pressure offset (about 20 hPa), the
+              <strong>optimal 45 mm limb pushed hardest</strong> at every pressure. The 30 mm limb, which the model said
+              would buckle, produced no measurable force.</p>
+            <div class="gallery inline-figs">
+              <figure class="fig natural"><img src="assets/img/research/src-force-test.png" width="1000" height="592" loading="lazy"
+                  alt="Blocking force test: limb pressing on a force plate">
+                <figcaption>Blocking-force test: the limb bends into a force plate as pressure rises.</figcaption>
+              </figure>
+              <figure class="fig natural"><img src="assets/img/research/src-force-plot-v7.jpg" width="885" height="291" loading="lazy"
+                  alt="Plot of blocking force versus input pressure for limb widths of 30, 40 and 45 mm, with a critical pressure marked">
+                <figcaption>Blocking force against pressure for the three widths. Past Δu<sub>crit</sub> (about 20 hPa), the optimal 45 mm limb pushes hardest; the 30 mm limb produces no force.</figcaption>
+              </figure>
+            </div>
+
+            <div class="learned">
+              <strong>Where it goes next</strong>
+              <p>Optimize several design variables at once instead of only chamber width, model tip force while the limb
+                is bent rather than only when held straight, and test whether the approach carries over to other soft
+                robot geometries.</p>
+            </div>
+            <p class="cite" style="margin-top:1.25rem">Figures from I. Cholaseuk et al., <em>IEEE Robotics and
+              Automation Letters</em>, 2026. © 2026 IEEE.</p>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Role</dt>
+              <dd>First author: modeling, design, fabrication, experiments. Mentored undergraduate researchers.</dd>
+              <dt>Advisor</dt>
+              <dd>Prof. Andrew Sabelhaus</dd>
+              <dt>Publication</dt>
+              <dd>IEEE Robotics and Automation Letters, vol. 11, no. 10, pp. 11601–11608, Oct. 2026. doi: <a
+                  href="https://ieeexplore.ieee.org/document/11661754" target="_blank"
+                  rel="noopener">10.1109/LRA.2026.3726368</a></dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Design optimization</li>
+                  <li class="tag">Soft robotics</li>
+                  <li class="tag">Motion capture</li>
+                  <li class="tag">Onshape</li>
+                  <li class="tag">Silicone molding</li>
+                  <li class="tag">Pneumatics</li>
+                  <li class="tag">Arduino</li>
+                  <li class="tag">Experiment design</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= ARMs LAB: CONTINUUM ARM ================= -->
+      <article class="project" id="continuum-arm">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">Advanced Robot Manipulators (ARMs) Lab · Stevens · Fall 2023 – Spring 2024</p>
+            <h2>Large-scale continuum robot arm</h2>
+            <p class="summary">Mechanical design, fabrication and sensing for a cable-driven continuum arm. The platform
+              was later used in a T-RO journal paper on continuum robot shape estimation.</p>
+          </div>
+          <div class="project-links">
+            <a class="btn btn--small" href="https://arxiv.org/abs/2210.08427" target="_blank" rel="noopener">Paper that
+              used it</a>
+          </div>
+        </div>
+
+        <div class="gallery gallery--3">
+          <figure class="fig contain"><img src="assets/img/research/arms-continuum-cad.png" width="573" height="405"
+              loading="lazy" alt="CAD of the continuum arm with four lead-screw cable drives around the base">
+            <figcaption>The arm in SolidWorks. I designed the lead-screw drives that pull its cables.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="assets/img/research/arms-loadcell-wiring.png" width="552" height="337"
+              loading="lazy" alt="Load cell wired through a signal transmitter to a Teensy 4.0">
+            <figcaption>Load cells read by a Teensy 4.0 through a signal transmitter.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="assets/img/research/arms-loadcell-rig.jpg" width="290" height="308"
+              loading="lazy" alt="Pulley rig with hanging weights used to calibrate the load cells">
+            <figcaption>A pulley rig I built to calibrate the load cells against known weights.</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Designed the lead-screw cable-drive mechanism and modified the arm in SolidWorks, working with Ph.D.
+                student Guoqing Zhang</li>
+              <li>3D printed the structure and machined the lead-screw parts myself</li>
+              <li>Wired load cells to a Teensy 4.0, built a pulley rig, and fit the relationship between sensor output
+                and force</li>
+              <li>Published the load-cell data to the lab's other controllers over micro-ROS</li>
+            </ul>
+            <h3>Outcome</h3>
+            <p>The platform supported Guoqing's paper <em>"Stochastic Adaptive Estimation in Polynomial Curvature Shape
+                State Space for Continuum Robots,"</em> accepted to IEEE Transactions on Robotics.</p>
+            <div class="learned">
+              <strong>What I learned</strong>
+              <p>Getting micro-ROS running on a Teensy from an Ubuntu virtual machine threw problem after problem.
+                Working through them with the lab's Ph.D. students taught me to be persistent, be creative, and isolate
+                one variable at a
+                time.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Advisor</dt>
+              <dd>Prof. Long Wang</dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">Mechanical design</li>
+                  <li class="tag">SolidWorks</li>
+                  <li class="tag">Machining</li>
+                  <li class="tag">Sensor calibration</li>
+                  <li class="tag">ROS 2 · micro-ROS</li>
+                  <li class="tag">Linux</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ================= ARMs LAB: CYSTOSCOPE ================= -->
+      <article class="project" id="cystoscope">
+        <div class="project-head">
+          <div>
+            <p class="project-meta">ARMs Lab · Summer Scholar Research Program · Summer 2023</p>
+            <h2>Continuum robot to steer a flexible cystoscope</h2>
+            <p class="summary">Actuation and camera-based pose tracking for a small continuum robot that steers the tip
+              of a medical scope.</p>
+          </div>
+        </div>
+
+        <div class="gallery gallery--3">
+          <figure class="fig contain"><img src="assets/img/research/arms-cystoscope-cad.png" width="645" height="305"
+              loading="lazy" alt="CAD of a thin continuum instrument attached to a four-motor actuation base">
+            <figcaption>Revised mechanical design of the continuum instrument and its actuation base.</figcaption>
+          </figure>
+          <figure class="fig"><img src="assets/img/research/arms-cystoscope-servos.jpg" width="1280" height="719"
+              loading="lazy" alt="Arduino Mega wired to four DYNAMIXEL servos mounted in a 3D-printed base">
+            <figcaption>Arduino Mega driving four DYNAMIXEL servos through a DYNAMIXEL shield.</figcaption>
+          </figure>
+          <figure class="fig contain"><img src="assets/img/research/arms-aruco.png" width="302" height="140"
+              loading="lazy" alt="ArUco markers along the instrument with detected poses drawn on them">
+            <figcaption>ArUco markers along the instrument, with detected poses overlaid.</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-body">
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Modified the mechanical design of the continuum robot, originally developed by Guoqing Zhang,
+                including its Nitinol backbone</li>
+              <li>Programmed an Arduino Mega to move the flexible tip with four DYNAMIXEL servos (open loop)</li>
+              <li>Researched single-camera pose estimation and tracked ArUco markers on the instrument with OpenCV in
+                MATLAB</li>
+              <li>Calibrated several camera lenses for distortion and tested which worked best with very small markers
+              </li>
+            </ul>
+            <div class="learned">
+              <strong>What I learned</strong>
+              <p>Transformation matrices stopped being abstract once I had to chain them from camera to marker to robot.
+                This was the project where kinematics and vision clicked for me.</p>
+            </div>
+          </div>
+          <aside class="project-aside">
+            <dl>
+              <dt>Advisor</dt>
+              <dd>Prof. Long Wang</dd>
+              <dt>Skills</dt>
+              <dd>
+                <ul class="tags">
+                  <li class="tag">SolidWorks</li>
+                  <li class="tag">Nitinol</li>
+                  <li class="tag">Arduino</li>
+                  <li class="tag">Servo control</li>
+                  <li class="tag">OpenCV · ArUco</li>
+                  <li class="tag">Pose estimation</li>
+                  <li class="tag">Lens calibration</li>
+                </ul>
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+
+</html>
