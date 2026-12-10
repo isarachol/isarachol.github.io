@@ -213,7 +213,7 @@ li::marker { color: var(--accent); }
 
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-photo { max-width: 22rem; margin-inline: auto; order: -1; }
+  .hero-photo { max-width: 22rem; margin-inline: auto; }
   .hero-photo .badge { left: 50%; transform: translateX(-50%); bottom: -1.25rem; white-space: nowrap; max-width: none; }
 }
 
@@ -521,3 +521,99 @@ code { font: 500 0.88em var(--font-mono); background: var(--paper-2); padding: 0
 .inline-figs.gallery--2 { grid-template-columns: repeat(2, 1fr); }
 .inline-figs .fig.natural img { background: #fff; }
 @media (max-width: 700px) { .inline-figs.gallery--2 { grid-template-columns: 1fr; } }
+
+/* =========================================================================
+   Home page v2 (2026-12-09): big title hero, skill pills, postcards
+   ========================================================================= */
+.hero-grid { grid-template-columns: 1.5fr 1fr; align-items: start; }
+.hero-title {
+  font-size: clamp(2.9rem, 7.4vw, 5.6rem); line-height: 0.98; letter-spacing: -0.03em; margin-bottom: 0.4em;
+}
+.hero-title span { color: var(--accent); font-style: italic; font-weight: 500; }
+.hero-lede { margin-bottom: 1.5rem; }
+.hero-text .proof { grid-template-columns: repeat(2, 1fr); margin-top: 2rem; }
+.proof strong { color: var(--accent); font-size: 1.2rem; }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin: 1.1rem 0 0; }
+.skill-pills li {
+  margin: 0; font: 600 0.82rem/1 var(--font-mono); padding: 0.55rem 0.8rem; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+}
+.hero-photo img { aspect-ratio: 3 / 4; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-photo { order: 0; max-width: 22rem; margin-inline: auto; }
+}
+@media (max-width: 460px) { .hero-text .proof { grid-template-columns: 1fr; } }
+
+/* skill tags inside the stack cards: bigger so they read as the point of the card */
+.cap .tags { gap: 0.45rem; margin-top: 0.4rem; }
+.cap .tag { font-size: 0.8rem; padding: 0.45rem 0.65rem; color: var(--ink); border-color: #d5c9b3; }
+
+/* Postcards: 2 columns on wide screens, 1 on phones */
+.postcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.postcard {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.postcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.postcard-media { aspect-ratio: 16 / 10; background: #fff; overflow: hidden; border-bottom: 1px dashed #d5c9b3; }
+.postcard-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.postcard-media.contain img { object-fit: contain; padding: 0.8rem; }
+.postcard:hover .postcard-media img { transform: scale(1.03); }
+.postcard-body { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.postcard h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+.postcard h3 a { color: inherit; text-decoration: none; }
+.postcard h3 a::after { content: ""; position: absolute; inset: 0; } /* whole card clickable */
+.postcard p { font-size: 0.95rem; color: var(--ink-2); margin-bottom: 1rem; }
+.postcard .tags { margin-top: auto; }
+.postcard-credit { font-size: 0.75rem !important; color: var(--muted) !important; margin: 0.8rem 0 0 !important; }
+.postcard--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; }
+.postcard--wide .postcard-media { aspect-ratio: auto; border-bottom: 0; border-right: 1px dashed #d5c9b3; }
+.postcard--wide .postcard-body { justify-content: center; padding: clamp(1.4rem, 3vw, 2.2rem); }
+.postcard--wide h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+.postcard--wide .tags { margin-top: 0.2rem; }
+@media (max-width: 760px) {
+  .postcards { grid-template-columns: 1fr; }
+  .postcard--wide { grid-template-columns: 1fr; }
+  .postcard--wide .postcard-media { aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px dashed #d5c9b3; }
+}
+.cta h2 { margin-bottom: 1.2rem; }
+
+/* Signal-flow strip: steps joined by arrows (used in project write-ups) */
+.flow { list-style: none; padding: 0; margin: 0.4rem 0 1rem; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem 1.5rem; }
+.flow li {
+  position: relative; margin: 0; font: 500 0.8rem/1.35 var(--font-mono); padding: 0.5rem 0.7rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink);
+  display: flex; align-items: center;
+}
+.flow li:not(:last-child)::after {
+  content: "→"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%);
+  color: var(--accent); font-weight: 700;
+}
+.flow li:last-child { border-color: var(--accent); background: var(--accent-soft); }
+.proof.stats { margin: 0 0 1.75rem; }
+.proof.stats strong { font-size: 1.6rem; }
+.hero-photo .badge--below {
+  position: static; transform: none; margin: 1rem auto 0; max-width: none; width: fit-content; white-space: normal;
+}
+.more-row { display: flex; justify-content: center; margin-top: 2rem; }
+
+/* University positions (experience page): one column per school, roles as a vertical timeline */
+.roles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
+.roles-org { font: 600 1.25rem/1.25 var(--font-display); margin-bottom: 1.1rem; border-top: 2px solid var(--ink); padding-top: 0.9rem; }
+.roles-org span { display: block; font: 500 0.78rem/1.4 var(--font-mono); color: var(--muted); margin-top: 0.25rem; }
+.roles { list-style: none; padding: 0; margin: 0; position: relative; }
+.roles::before { content: ""; position: absolute; left: 0.4rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--line); }
+.roles li { position: relative; padding-left: 1.9rem; margin-bottom: 1.3rem; }
+.roles li::before {
+  content: ""; position: absolute; left: 0; top: 0.35rem; width: 0.85rem; height: 0.85rem; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--accent);
+}
+.roles h3 { font: 700 1rem/1.35 var(--font-body); letter-spacing: 0; margin: 0 0 0.15rem; }
+.role-meta { font: 500 0.76rem/1.4 var(--font-mono); color: var(--muted); margin: 0 0 0.3rem; }
+.roles p:last-child { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
+@media (max-width: 760px) { .roles-grid { grid-template-columns: 1fr; } }
+.group-title .btn { font: 600 0.85rem/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.group-title .btn::after { content: "→"; color: var(--accent); }
+.research-cards { margin-top: 2rem; }

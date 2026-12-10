@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js" data-root="../">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects — Isara (Tan) Cholaseuk</title>
-  <meta name="description" content="All robotics, controls and embedded projects by Isara (Tan) Cholaseuk, filterable by skill.">
+  <meta name="description"
+    content="Hands-on robotics, controls and embedded projects by Isara (Tan) Cholaseuk, filterable by skill.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/main.js" defer></script>
 </head>
+
 <body data-page="projects">
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-header"></header>
@@ -20,8 +25,14 @@
     <section class="page-head grid-paper">
       <div class="wrap">
         <p class="eyebrow">Projects</p>
-        <h1>Everything I've built</h1>
-        <p class="lede">Research, coursework and personal projects, from mechanisms and circuits up to controllers and planners. Filter by the skill you care about; every card opens a write-up with what I did, what worked, and what I'd change.</p>
+        <h1>Built and run</h1>
+        <p class="lede">Coursework and personal projects. Filter by skill.</p>
+        <div class="btn-row" style="margin-top:1.5rem">
+          <a class="btn" href="../research.html">Research</a>
+          <a class="btn" href="graduate.html">Graduate · BU</a>
+          <a class="btn" href="undergraduate.html">Undergraduate · Stevens</a>
+          <a class="btn" href="self-directed.html">Self-directed</a>
+        </div>
       </div>
     </section>
 
@@ -36,107 +47,108 @@
           <button class="filter" data-filter="modeling" aria-pressed="false">Modeling &amp; simulation</button>
           <button class="filter" data-filter="mechanical" aria-pressed="false">Mechanical design</button>
         </div>
-        <p class="filter-count" aria-live="polite">17 projects</p>
-
-        <!-- ============ RESEARCH ============ -->
-        <div data-group>
-          <h2 class="group-title">Research</h2>
-          <div class="cards">
-            <article class="card" data-tags="mechanical modeling">
-              <div class="card-media contain"><img src="../assets/img/research/src-teaser.jpg" width="1600" height="962" loading="lazy" alt="Optimal soft limb standing upright beside failed designs"></div>
-              <div class="card-body">
-                <p class="card-meta">BU SRC Lab · 2025–26 · First author</p>
-                <h3><a href="../research.html#soft-robot-optimization">Soft robot design optimization</a></h3>
-                <p>Closed-form optimization for soft limbs that hold their own weight and push hard, with buckling predicted to within about 6%. Published in IEEE RA-L.</p>
-                <ul class="tags"><li class="tag">Optimization</li><li class="tag">Soft robotics</li><li class="tag">Molding</li></ul>
-              </div>
-            </article>
-            <article class="card" data-tags="mechanical embedded ros">
-              <div class="card-media contain"><img src="../assets/img/research/arms-continuum-cad.png" width="573" height="405" loading="lazy" alt="CAD of a large continuum robot arm"></div>
-              <div class="card-body">
-                <p class="card-meta">Stevens ARMs Lab · 2023–24</p>
-                <h3><a href="../research.html#continuum-arm">Continuum robot arm</a></h3>
-                <p>Lead-screw cable drives, machined parts and load-cell sensing over micro-ROS for a large continuum arm.</p>
-                <ul class="tags"><li class="tag">SolidWorks</li><li class="tag">Machining</li><li class="tag">micro-ROS</li></ul>
-              </div>
-            </article>
-            <article class="card" data-tags="mechanical embedded ml">
-              <div class="card-media"><img src="../assets/img/research/arms-cystoscope-servos.jpg" width="1280" height="719" loading="lazy" alt="Arduino driving four servos in a 3D-printed base"></div>
-              <div class="card-body">
-                <p class="card-meta">Stevens ARMs Lab · Summer 2023</p>
-                <h3><a href="../research.html#cystoscope">Robotic cystoscope steering</a></h3>
-                <p>Servo actuation and ArUco-marker pose tracking for a small continuum robot that steers a medical scope.</p>
-                <ul class="tags"><li class="tag">Arduino</li><li class="tag">OpenCV</li><li class="tag">Pose estimation</li></ul>
-              </div>
-            </article>
-          </div>
-        </div>
+        <p class="filter-count" aria-live="polite">14 projects</p>
 
         <!-- ============ GRADUATE ============ -->
         <div data-group>
-          <h2 class="group-title">Graduate · Boston University</h2>
+          <h2 class="group-title"><a class="btn btn--small" href="graduate.html">Graduate · Boston University</a></h2>
           <div class="cards">
             <article class="card" data-tags="embedded mechanical ml">
-              <div class="card-media"><img src="../assets/img/projects/walker.jpg" width="1280" height="960" loading="lazy" alt="Small walking robot with webcam head"></div>
+              <div class="card-media"><img src="../assets/img/projects/walker.jpg" width="1280" height="960"
+                  loading="lazy" alt="Small walking robot with webcam head"></div>
               <div class="card-body">
                 <p class="card-meta">EC535 · Fall 2025</p>
                 <h3><a href="graduate.html#walking-robot">Autonomous walking robot</a></h3>
                 <p>Three-servo walker driven by my Linux kernel module, steered by a laptop vision system.</p>
-                <ul class="tags"><li class="tag">C</li><li class="tag">Linux kernel</li><li class="tag">OpenCV</li></ul>
+                <ul class="tags">
+                  <li class="tag">C</li>
+                  <li class="tag">Linux kernel</li>
+                  <li class="tag">OpenCV</li>
+                </ul>
               </div>
             </article>
             <article class="card" data-tags="controls modeling">
-              <div class="card-media contain"><img src="../assets/img/projects/5dof-frames.png" width="1382" height="805" loading="lazy" alt="Joint frames of a 5-DOF manipulator"></div>
+              <div class="card-media contain"><img src="../assets/img/projects/5dof-frames.png" width="1382"
+                  height="805" loading="lazy" alt="Joint frames of a 5-DOF manipulator"></div>
               <div class="card-body">
                 <p class="card-meta">Dynamics · Fall 2025</p>
                 <h3><a href="graduate.html#manipulator-dynamics">5-DOF manipulator dynamics</a></h3>
                 <p>Kinematics, Lagrangian dynamics and PD+ control of a 5-DOF arm, derived and simulated in MATLAB.</p>
-                <ul class="tags"><li class="tag">PD+</li><li class="tag">Lagrangian</li><li class="tag">MATLAB</li></ul>
+                <ul class="tags">
+                  <li class="tag">PD+</li>
+                  <li class="tag">Lagrangian</li>
+                  <li class="tag">MATLAB</li>
+                </ul>
               </div>
             </article>
             <article class="card" data-tags="controls embedded">
-              <div class="card-media"><img src="../assets/img/projects/needle-device.jpg" width="1280" height="1120" loading="lazy" alt="Needle-stabilizing device in use"></div>
+              <div class="card-media"><img src="../assets/img/projects/needle-device.jpg" width="1280" height="1120"
+                  loading="lazy" alt="Needle-stabilizing device in use"></div>
               <div class="card-body">
                 <p class="card-meta">ME571 · Spring 2025</p>
                 <h3><a href="graduate.html#needle-device">Self-stabilizing insertion device</a></h3>
-                <p>PI controller with dual-IMU feedback that holds a needle at the target angle, plus a 5 N force alert.</p>
-                <ul class="tags"><li class="tag">PI control</li><li class="tag">IMU</li><li class="tag">Arduino</li></ul>
+                <p>PI controller with dual-IMU feedback that holds a needle at the target angle, plus a 5 N force alert.
+                </p>
+                <ul class="tags">
+                  <li class="tag">PI control</li>
+                  <li class="tag">IMU</li>
+                  <li class="tag">Arduino</li>
+                </ul>
               </div>
             </article>
-            <article class="card" data-tags="controls embedded">
-              <div class="card-media"><img src="../assets/img/projects/sleeve-card.jpg" width="1130" height="869" loading="lazy" alt="The haptic sleeve on a forearm with its LED strip lit"></div>
+            <article class="card" data-tags="embedded mechanical">
+              <div class="card-media"><img src="../assets/img/projects/sleeve-card.jpg" width="1130" height="869"
+                  loading="lazy" alt="The haptic sleeve on a forearm with its LED strip lit"></div>
               <div class="card-body">
                 <p class="card-meta">ME571 · Spring 2025</p>
                 <h3><a href="graduate.html#haptic-sleeve">Haptic feedback sleeve</a></h3>
-                <p>Pneumatic sleeve whose pressure tracks the force on a colonoscope, with pumps, valves and I²C sensors.</p>
-                <ul class="tags"><li class="tag">Haptics</li><li class="tag">Pneumatics</li><li class="tag">I²C</li></ul>
+                <p>Pneumatic sleeve whose pressure tracks the force on a colonoscope, with pumps, valves and I²C
+                  sensors.</p>
+                <ul class="tags">
+                  <li class="tag">Haptics</li>
+                  <li class="tag">Pneumatics</li>
+                  <li class="tag">I²C</li>
+                </ul>
               </div>
             </article>
-            <article class="card" data-tags="controls modeling ros">
-              <div class="card-media contain"><img src="../assets/img/projects/formation-python.png" width="800" height="701" loading="lazy" alt="Trajectories of three robots converging to a formation"></div>
+            <article class="card" data-tags="controls modeling ros ml">
+              <div class="card-media contain"><img src="../assets/img/projects/formation-python.png" width="800"
+                  height="701" loading="lazy" alt="Trajectories of three robots converging to a formation"></div>
               <div class="card-body">
                 <p class="card-meta">ME570 · Fall 2024</p>
                 <h3><a href="graduate.html#formation-control">Bearing-only formation control</a></h3>
-                <p>Implemented a published bearing-only formation controller, then built it closed-loop in ROS 2, Gazebo and OpenCV.</p>
-                <ul class="tags"><li class="tag">Multi-agent</li><li class="tag">ROS 2</li><li class="tag">Gazebo</li></ul>
+                <p>Implemented a published controller, then ran it closed-loop in ROS 2, Gazebo and OpenCV.</p>
+                <ul class="tags">
+                  <li class="tag">Multi-agent</li>
+                  <li class="tag">ROS 2</li>
+                  <li class="tag">Gazebo</li>
+                </ul>
               </div>
             </article>
             <article class="card" data-tags="ml">
-              <div class="card-media contain"><img src="../assets/img/projects/qat-quantized.png" width="1232" height="844" loading="lazy" alt="Depth map predicted by the quantized network"></div>
+              <div class="card-media contain"><img src="../assets/img/projects/qat-quantized.png" width="1232"
+                  height="844" loading="lazy" alt="Depth map predicted by the quantized network"></div>
               <div class="card-body">
                 <p class="card-meta">CS523 · Fall 2025</p>
                 <h3><a href="graduate.html#depth-qat">Quantized depth estimation</a></h3>
                 <p>Quantization-aware training cut a depth network's memory by 60% for embedded use.</p>
-                <ul class="tags"><li class="tag">PyTorch</li><li class="tag">Quantization</li></ul>
+                <ul class="tags">
+                  <li class="tag">PyTorch</li>
+                  <li class="tag">Quantization</li>
+                </ul>
               </div>
             </article>
             <article class="card" data-tags="ml">
-              <div class="card-media contain"><img src="../assets/img/projects/fbod-svm.jpg" width="1280" height="487" loading="lazy" alt="Plots of outlier scores and accuracy"></div>
+              <div class="card-media contain"><img src="../assets/img/projects/fbod-svm.jpg" width="1280" height="487"
+                  loading="lazy" alt="Plots of outlier scores and accuracy"></div>
               <div class="card-body">
                 <p class="card-meta">EC503 · Fall 2024</p>
                 <h3><a href="graduate.html#outlier-svm">Outlier filtering + SVM</a></h3>
                 <p>Filtering outliers before training improved a soft-margin SVM on real-world data.</p>
-                <ul class="tags"><li class="tag">MATLAB</li><li class="tag">Machine learning</li></ul>
+                <ul class="tags">
+                  <li class="tag">MATLAB</li>
+                  <li class="tag">Machine learning</li>
+                </ul>
               </div>
             </article>
           </div>
@@ -144,42 +156,61 @@
 
         <!-- ============ UNDERGRADUATE ============ -->
         <div data-group>
-          <h2 class="group-title">Undergraduate · Stevens</h2>
+          <h2 class="group-title"><a class="btn btn--small" href="undergraduate.html">Undergraduate · Stevens</a></h2>
           <div class="cards">
             <article class="card" data-tags="controls mechanical embedded">
-              <div class="card-media contain"><img src="../assets/img/projects/esbr-design.png" width="1280" height="715" loading="lazy" alt="Render of the earthworm soft-body robot"></div>
+              <div class="card-media contain"><img src="../assets/img/projects/esbr-design.png" width="1280"
+                  height="715" loading="lazy" alt="Render of the earthworm soft-body robot"></div>
               <div class="card-body">
                 <p class="card-meta">Senior design lead · 2023–24</p>
                 <h3><a href="undergraduate.html#esbr">Earthworm soft-body robot</a></h3>
                 <p>Led a team of four building Nitinol-spring actuators and their feedback control.</p>
-                <ul class="tags"><li class="tag">SMA</li><li class="tag">Team lead</li><li class="tag">Feedback control</li></ul>
+                <ul class="tags">
+                  <li class="tag">SMA</li>
+                  <li class="tag">Team lead</li>
+                  <li class="tag">Feedback control</li>
+                </ul>
               </div>
             </article>
             <article class="card" data-tags="controls modeling">
-              <div class="card-media contain"><img src="../assets/img/projects/pathplan-stateflow.png" width="461" height="461" loading="lazy" alt="Stateflow chart for robot navigation"></div>
+              <div class="card-media contain"><img src="../assets/img/projects/pathplan-stateflow.png" width="461"
+                  height="461" loading="lazy" alt="Stateflow chart for robot navigation"></div>
               <div class="card-body">
                 <p class="card-meta">Robotics · Fall 2023</p>
                 <h3><a href="undergraduate.html#path-planning">Mobile robot path planning</a></h3>
-                <p>A Stateflow controller that finds objects, avoids obstacles and delivers them to color-coded goals.</p>
-                <ul class="tags"><li class="tag">Simulink</li><li class="tag">Stateflow</li></ul>
+                <p>A Stateflow controller that finds objects, avoids obstacles and delivers them to color-coded goals.
+                </p>
+                <ul class="tags">
+                  <li class="tag">Simulink</li>
+                  <li class="tag">Stateflow</li>
+                </ul>
               </div>
             </article>
             <article class="card" data-tags="embedded mechanical">
-              <div class="card-media"><img src="../assets/img/projects/petfeeder-circuit.jpg" width="900" height="1600" loading="lazy" alt="Pet feeder electronics on a lab bench"></div>
+              <div class="card-media"><img src="../assets/img/projects/petfeeder-circuit.jpg" width="900" height="1600"
+                  loading="lazy" alt="Pet feeder electronics on a lab bench"></div>
               <div class="card-body">
                 <p class="card-meta">Mechatronics lead · Spring 2023</p>
                 <h3><a href="undergraduate.html#pet-feeder">Semi-automatic pet feeder</a></h3>
                 <p>A PIC microcontroller refills food and water and launches a ball when a pet comes near.</p>
-                <ul class="tags"><li class="tag">PIC16F88</li><li class="tag">Sensors</li><li class="tag">Servos</li></ul>
+                <ul class="tags">
+                  <li class="tag">PIC16F88</li>
+                  <li class="tag">Sensors</li>
+                  <li class="tag">Servos</li>
+                </ul>
               </div>
             </article>
             <article class="card" data-tags="mechanical">
-              <div class="card-media"><img src="../assets/img/projects/baja-race.jpg" width="1600" height="1067" loading="lazy" alt="Baja car on a dirt course"></div>
+              <div class="card-media"><img src="../assets/img/projects/baja-race.jpg" width="1600" height="1067"
+                  loading="lazy" alt="Baja car on a dirt course"></div>
               <div class="card-body">
                 <p class="card-meta">SAE Baja · 2022–23</p>
                 <h3><a href="undergraduate.html#baja">SAE Baja off-road car</a></h3>
                 <p>Pedal design, frame building, and fixing everything that broke to finish every event.</p>
-                <ul class="tags"><li class="tag">SolidWorks</li><li class="tag">Fabrication</li></ul>
+                <ul class="tags">
+                  <li class="tag">SolidWorks</li>
+                  <li class="tag">Fabrication</li>
+                </ul>
               </div>
             </article>
           </div>
@@ -187,33 +218,47 @@
 
         <!-- ============ SELF-DIRECTED ============ -->
         <div data-group>
-          <h2 class="group-title">Self-directed</h2>
+          <h2 class="group-title"><a class="btn btn--small" href="self-directed.html">Self-directed</a></h2>
           <div class="cards">
             <article class="card" data-tags="ros modeling">
-              <div class="card-media"><img src="../assets/img/projects/ros-urdf-rviz.png" width="1199" height="867" loading="lazy" alt="Four-wheeled robot model with TF frames in RViz"></div>
+              <div class="card-media"><img src="../assets/img/projects/ros-urdf-rviz.png" width="1199" height="867"
+                  loading="lazy" alt="Four-wheeled robot model with TF frames in RViz"></div>
               <div class="card-body">
                 <p class="card-meta">In progress · 2026</p>
                 <h3><a href="self-directed.html#ros2-course">ROS 2 in C++ (ETH course)</a></h3>
                 <p>Sensor sync, tf2, Gazebo and an RRT planner served as a ROS 2 action, all in C++.</p>
-                <ul class="tags"><li class="tag">ROS 2</li><li class="tag">C++</li><li class="tag">RRT</li></ul>
+                <ul class="tags">
+                  <li class="tag">ROS 2</li>
+                  <li class="tag">C++</li>
+                  <li class="tag">RRT</li>
+                </ul>
               </div>
             </article>
-            <article class="card" data-tags="embedded controls mechanical">
-              <div class="card-media"><img src="../assets/img/projects/motor-card.jpg" width="1600" height="1001" loading="lazy" alt="3D-printed motor mount with pulleys wired to a breadboard"></div>
+            <article class="card" data-tags="embedded modeling mechanical">
+              <div class="card-media"><img src="../assets/img/projects/motor-card.jpg" width="1600" height="1001"
+                  loading="lazy" alt="3D-printed motor mount with pulleys wired to a breadboard"></div>
               <div class="card-body">
                 <p class="card-meta">Spring 2026</p>
                 <h3><a href="self-directed.html#dc-motor">DC motor characterization</a></h3>
                 <p>Measuring speed, current and torque to model a motor before controlling it.</p>
-                <ul class="tags"><li class="tag">Encoders</li><li class="tag">System ID</li><li class="tag">Arduino</li></ul>
+                <ul class="tags">
+                  <li class="tag">Encoders</li>
+                  <li class="tag">System ID</li>
+                  <li class="tag">Arduino</li>
+                </ul>
               </div>
             </article>
             <article class="card" data-tags="mechanical embedded">
-              <div class="card-media"><img src="../assets/img/projects/fidget-light.jpg" width="412" height="698" loading="lazy" alt="Glowing mushroom fidget light"></div>
+              <div class="card-media"><img src="../assets/img/projects/fidget-light.jpg" width="412" height="698"
+                  loading="lazy" alt="Glowing mushroom fidget light"></div>
               <div class="card-body">
                 <p class="card-meta">2026 · Gift build</p>
                 <h3><a href="self-directed.html#fidget-light">Mushroom fidget light</a></h3>
                 <p>A clicky desk light with a switch built into the 3D print.</p>
-                <ul class="tags"><li class="tag">Onshape</li><li class="tag">3D printing</li></ul>
+                <ul class="tags">
+                  <li class="tag">Onshape</li>
+                  <li class="tag">3D printing</li>
+                </ul>
               </div>
             </article>
           </div>
@@ -224,4 +269,5 @@
 
   <footer id="site-footer"></footer>
 </body>
+
 </html>

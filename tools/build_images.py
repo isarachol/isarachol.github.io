@@ -12,7 +12,7 @@ The default source folder is ~/Documents/portfolio.
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 MAX_SIDE = 1600
 ROOT = Path(__file__).resolve().parent.parent
@@ -109,6 +109,10 @@ def split(entry):
     return entry if isinstance(entry, tuple) else (entry, None)
 
 
+# Outputs whose source is blurry (e.g. an upscaled screenshot): apply an unsharp mask.
+SHARPEN = {"projects/5dof-frames.png"}
+
+
 def build(name: str, entry) -> None:
     rel, box = split(entry)
     src, dst = source_path(rel), OUT / name
@@ -117,6 +121,8 @@ def build(name: str, entry) -> None:
     if box:
         w, h = im.size
         im = im.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
+    if name in SHARPEN:
+        im = im.filter(ImageFilter.UnsharpMask(radius=4, percent=300, threshold=1))
     im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
     if dst.suffix == ".jpg":
         if im.mode in ("RGBA", "LA", "P"):

@@ -5,11 +5,11 @@ Static site (plain HTML, CSS and JavaScript, no build step) for GitHub Pages.
 ## Structure
 
 ```
-index.html                  Home: summary, proof points, skills, featured research, selected projects
+index.html                  Home: title hero, highlights, skill stack, feedback loop, project postcards, education
 research.html               SRC Lab (BU) and ARMs Lab (Stevens)
-experience.html             Novelis, research roles, skills, education
+experience.html             Novelis, skills, education
 about.html                  Personal: background, climbing, photography, mentoring
-projects/index.html         All projects, filterable by skill
+projects/index.html         Hands-on projects (BU, Stevens, self-directed), filterable by skill
 projects/graduate.html      BU projects
 projects/undergraduate.html Stevens projects
 projects/self-directed.html Personal projects

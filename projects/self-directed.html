@@ -27,8 +27,6 @@
         <p class="crumbs"><a href="index.html">Projects</a> / Self-directed</p>
         <p class="eyebrow">On my own time</p>
         <h1>Self-directed projects</h1>
-        <p class="lede">No grade, no deadline: just things I wanted to understand better. This is where I keep
-          sharpening the skills my day job and coursework touch on.</p>
         <ul class="toc">
           <li><a href="#ros2-course">ROS 2 in C++</a></li>
           <li><a href="#dc-motor">DC motor characterization</a></li>
@@ -44,8 +42,8 @@
           <div>
             <p class="project-meta">In progress · 2026 · Individual</p>
             <h2>ROS 2 in C++: ETH Zürich's Programming for Robotics</h2>
-            <p class="summary">Working through ETH Zürich's public ROS course in its ROS 2 Jazzy Docker environment,
-              writing every exercise as a C++ package.</p>
+            <p class="summary">ETH Zürich's public ROS course in its ROS 2 Jazzy Docker environment, every exercise as a
+              C++ package.</p>
           </div>
           <div class="project-links">
             <a class="btn btn--small" href="https://github.com/isarachol/ros2-course-solutions" target="_blank"
@@ -73,29 +71,29 @@
         </div>
         <div class="project-body">
           <div>
-            <p>Three workspaces so far, each building on the last:</p>
+            <p>Three workspaces so far:</p>
             <h3>Sensor data</h3>
             <ul>
               <li>Recorded and analyzed sensor data with <code>ros2 bag</code></li>
-              <li>Wrote nodes that clip laser readings, add timestamps through a custom message type, and synchronize
-                two topics published at different rates</li>
+              <li>Nodes that clip laser scans, timestamp via a <strong>custom message</strong>, and
+                <strong>synchronize</strong> two topics at different rates
+              </li>
             </ul>
             <h3>Simulation</h3>
             <ul>
-              <li>Described a wheeled robot in URDF, simplified it with xacro, and spawned it in Gazebo</li>
-              <li>Used <code>tf2</code> to compute the robot's global pose from its GPS link and publish it on
-                <code>/tf</code></li>
+              <li>Wheeled robot in <strong>URDF/xacro</strong>, spawned in <strong>Gazebo</strong></li>
+              <li><code>tf2</code>: global pose from the GPS link, <strong>lookupTransform</strong>, published on
+                <code>/tf</code>
+              </li>
             </ul>
             <h3>Path planning</h3>
             <ul>
-              <li>Implemented an RRT (rapidly-exploring random tree) planner in C++</li>
-              <li>Exposed it as a ROS 2 action server with parameters, live feedback and a client that reports success
-                or failure</li>
+              <li><strong>RRT planner in C++</strong></li>
+              <li>Served as a <strong>ROS 2 action</strong> with parameters, live feedback and a client</li>
             </ul>
             <div class="learned">
               <strong>Why I'm doing this</strong>
-              <p>I picked up ROS 2 piece by piece through earlier projects. This course fills the gaps properly, in C++,
-                the way production robot code is usually written.</p>
+              <p>I learned ROS 2 piece by piece on earlier projects; this fills the gaps, in C++.</p>
             </div>
           </div>
           <aside class="project-aside">
@@ -123,8 +121,7 @@
           <div>
             <p class="project-meta">Spring 2026 · Individual</p>
             <h2>DC motor characterization</h2>
-            <p class="summary">Before you can control a motor well, you need to know it. I built a small bench setup to
-              measure a DC motor's speed, current and torque.</p>
+            <p class="summary">Measuring a DC motor's speed, current and torque before trying to control it.</p>
           </div>
           <div class="project-links">
             <a class="btn btn--small" href="https://github.com/isarachol/Motor-Encoder" target="_blank"
@@ -149,18 +146,15 @@
           <div>
             <h3>What I built</h3>
             <ul>
-              <li><strong>Speed:</strong> an AS5600 magnetic encoder on a 3D-printed magnet holder. I benchmarked its
-                read rate (about 2 kHz) and wrote an instantaneous speed estimate that handles the angle wrap-around
-              </li>
-              <li><strong>Current and power:</strong> an INA219 sensor logs bus voltage, shunt current and power while
-                the motor runs</li>
-              <li><strong>Torque:</strong> the motor winds a rope onto a small pulley to lift a load, and the run ends
-                automatically once the rope is fully wound, tracked by the encoder</li>
+              <li><strong>Speed:</strong> AS5600 magnetic encoder (benchmarked at about 2 kHz) with a wrap-safe speed
+                estimate</li>
+              <li><strong>Current and power:</strong> INA219 logs voltage, current and power</li>
+              <li><strong>Torque:</strong> the motor winds a rope to lift a load; the encoder ends the run when fully
+                wound</li>
             </ul>
             <h3>Results</h3>
-            <p>At 12 V, I hung seven loads from the pulley and ran three trials at each. Speed falls and current rises
-              in straight lines with torque, as the DC motor model predicts, which gives the motor's no-load speed,
-              stall torque and current slope directly from the fits.</p>
+            <p>12 V, seven loads, three trials each. Speed falls and current rises linearly with torque, as the DC motor
+              model predicts.</p>
             <figure class="fig natural"><img src="../assets/img/projects/motor-curves.png" width="1600" height="576"
                 loading="lazy"
                 alt="Two plots against torque from 0 to 60 mN·m. Speed falls linearly from about 2,650 rpm to a fitted stall near 59 mN·m. Current rises linearly from about 316 mA by about 12 mA per mN·m.">
@@ -169,7 +163,7 @@
             </figure>
             <div class="learned">
               <strong>What's next</strong>
-              <p>Turn these fits into a motor model, then design and tune a speed controller against it.</p>
+              <p>Turn these fits into a motor model for future projects.</p>
             </div>
           </div>
           <aside class="project-aside">
@@ -196,8 +190,8 @@
           <div>
             <p class="project-meta">2026 · Gift build</p>
             <h2>Mushroom fidget light</h2>
-            <p class="summary">A clicky desk toy that glows when pressed, designed and printed as a gift, with a switch
-              I made from scratch.</p>
+            <p class="summary">A clicky desk toy that glows when pressed, with a switch I built from
+              scratch.</p>
           </div>
         </div>
 
@@ -226,9 +220,8 @@
         </div>
         <div class="project-body">
           <div>
-            <p>Modeled in Onshape and 3D printed in ABS, with white ASA for the glowing cap. The circuit is a CR2032
-              coin cell, a yellow LED and a 500 Ω resistor, closed by a switch built into the print. The spring came
-              from a ballpoint pen.</p>
+            <p>Onshape model, printed in ABS with a white ASA cap. Circuit: CR2032 cell, yellow LED, 500 Ω resistor, and
+              a switch built into the print. The spring came from a ballpoint pen.</p>
           </div>
           <aside class="project-aside">
             <dl>
