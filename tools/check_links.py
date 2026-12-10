@@ -42,6 +42,7 @@ for p, parser in pages.items():
         if ref.startswith(SKIP):
             continue
         path, frag = urldefrag(ref)
+        path = path.split("?", 1)[0]   # ignore cache-busting queries like style.css?v=...
         target = (p.parent / path).resolve()
         if not target.exists():
             print(f"{rel}: missing file {ref}"); problems += 1

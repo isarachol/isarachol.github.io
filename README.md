@@ -37,6 +37,7 @@ python3 -m http.server 8000
 - **Images:** add an entry to `IMAGES` in `tools/build_images.py`, then run
   `pip install pillow && python tools/build_images.py` (reads originals from `~/Documents/portfolio`).
 - **Motor plots:** `pip install matplotlib numpy && python tools/plot_motor.py` (reads `tools/data/motor-torque-speed.csv`, a CSV export of the motor test sheet).
+- **Cache:** after changing `assets/css/style.css` or `assets/js/main.js`, bump the `?v=` date on their links in every page so browsers load the new file.
 - **Check links:** `python3 tools/check_links.py`
 
 ## Deploy on GitHub Pages
